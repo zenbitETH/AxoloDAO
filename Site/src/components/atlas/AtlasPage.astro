@@ -39,7 +39,7 @@ const estadoUicn = iucn ? IUCN_LABELS[iucn]?.[locale] : undefined;
 const COPIA = {
   es: { titulo: 'en el atlas de los ajolotes', desc: (n: string, e?: string) => `${n}: dónde vive${e ? `, su estado en la Lista Roja de la UICN (${e})` : ''} y su ficha en el atlas de los ajolotes de AxoloDAO.`, ia: 'ilustración generada con IA', alt: (q: string, e?: string) => `${q}, en la tarjeta del atlas de AxoloDAO${e ? `; UICN: ${e}` : ''}` },
   en: { titulo: 'in the axolotl atlas', desc: (n: string, e?: string) => `${n}: where it lives${e ? `, its IUCN Red List status (${e})` : ''} and its card in the AxoloDAO axolotl atlas.`, ia: 'AI-generated illustration', alt: (q: string, e?: string) => `${q}, on the AxoloDAO atlas card${e ? `; IUCN: ${e}` : ''}` },
-  pt: { titulo: 'no atlas dos axolotes', desc: (n: string, e?: string) => `${n}: onde vive${e ? `, seu estado na Lista Vermelha da IUCN (${e})` : ''} e sua ficha no atlas dos axolotes da AxoloDAO.`, ia: 'ilustração gerada por IA', alt: (q: string, e?: string) => `${q}, no cartão do atlas da AxoloDAO${e ? `; IUCN: ${e}` : ''}` },
+  pt: { titulo: 'no atlas dos axolotes', desc: (n: string, e?: string) => `${n}: onde vive${e ? `, seu estado na Lista Vermelha da UICN (${e})` : ''} e sua ficha no atlas dos axolotes da AxoloDAO.`, ia: 'ilustração gerada por IA', alt: (q: string, e?: string) => `${q}, no cartão do atlas da AxoloDAO${e ? `; UICN: ${e}` : ''}` },
 }[locale];
 const nombre = ficha ? `${ficha.scientificName}${comun ? ` (${comun})` : ''}` : '';
 
