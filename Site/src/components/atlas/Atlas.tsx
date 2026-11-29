@@ -81,6 +81,7 @@ const CLIPS_ENCENDIDO = (import.meta as any).env?.PUBLIC_ATLAS_CLIPS === '1';
 const STAND = (import.meta as any).env?.PUBLIC_ATLAS_STAND === '1';
 /** The axolodao.org profile (PUBLIC_ATLAS_SITIO=1): the card of the pilot and the template card, with the stand's guards on the data (form-(b) treasury, ENS label, the IP review's figures) and no demo banner. Its data files are copied in by `npm run build:sitio`. */
 const SITIO = (import.meta as any).env?.PUBLIC_ATLAS_SITIO === '1';
+const SIN_SEMANAS_ORG: Record<string, any> = {};
 const CICLO_ENCENDIDO = (import.meta as any).env?.PUBLIC_ATLAS_CICLO === '1' || STAND || SITIO;
 /** The pilot's treasury row, in the shape of the demo's file, exists only where this flag is on (PUBLIC_ATLAS_TESORERIA=1, the demo on 4457/4461). OFF by default and never set at the booth; the stand has its own treasury row, from its own file, behind the view model's guard. */
 const TESORERIA_ENCENDIDA = (import.meta as any).env?.PUBLIC_ATLAS_TESORERIA === '1' && !STAND && !SITIO;
@@ -206,7 +207,9 @@ export default function Atlas({ locale, hubUrl, ncFlag, builtAt, pollMs = 30000,
   const [carta, setCarta] = useState(false);
   const [cartaOrg, setCartaOrg] = useState<string | null>(null);
   const [listaOrgs, setListaOrgs] = useState<any[]>([]);
-  const [semanasOrg, setSemanasOrg] = useState<Record<string, any>>({});
+  // an organization's weeks: no build writes /atlas/layers/organizaciones-semanas.json (asked for since 15dae12, a 404 on every load),
+  // so the card has always shown none; it keeps showing none without the request until something produces the file
+  const semanasOrg = SIN_SEMANAS_ORG;
   const [fuentesPuntos, setFuentesPuntos] = useState<Record<string, { estado: string | null; corta: string; completa: string; licencia?: string | null; sitio: boolean; pagina: number | null; corroborado: string | null }[]>>({});
   const [clips, setClips] = useState<Record<string, { id: string; credito: string | null; fecha: string | null; poster: string | null }[]>>({});
   useEffect(() => { if (CLIPS_ENCENDIDO) getJson(`${REAL}/clips.json`).then(setClips).catch(() => setClips({})); }, []);
@@ -214,7 +217,7 @@ export default function Atlas({ locale, hubUrl, ncFlag, builtAt, pollMs = 30000,
   useEffect(() => { if (CICLO_ENCENDIDO && !STAND && !SITIO) getJson(`${REAL}/organizacion-ciclo.json`).then(setCiclo).catch(() => setCiclo(null)); }, []);
   // at the stand the pilot's cycle file is not served (it names the museum and its ENS label): the ring that opens the card is told by id
   const cicloClic = ciclo ?? (STAND || SITIO ? ({ facilidad: 'mx-qro-xolotlcalli' } as unknown as Ciclo) : null);
-  useEffect(() => { if (CICLO_ENCENDIDO) { getJson(`${REAL}/xolotlcalli-ficha.json`).then(setFichaX).catch(() => setFichaX(null)); getJson(`${REAL}/xolotlcalli-clips.json`).then(setClipsX).catch(() => setClipsX(null)); getJson(`${REAL}/xolotlcalli-cadena.json`).then((c) => setCadenaX(TESORERIA_ENCENDIDA || STAND || SITIO ? c : { ...c, filas: (c.filas ?? []).filter((f: any) => f.id !== 'tesoreria') })).catch(() => setCadenaX(null)); getJson('/atlas/layers/organizaciones-semanas.json').then(setSemanasOrg).catch(() => setSemanasOrg({})); if (STAND) getJson(`${REAL}/xolotlcalli-clips-aprobados.json`).then(setAprobadosX).catch(() => setAprobadosX(null)); } }, []);
+  useEffect(() => { if (CICLO_ENCENDIDO) { getJson(`${REAL}/xolotlcalli-ficha.json`).then(setFichaX).catch(() => setFichaX(null)); getJson(`${REAL}/xolotlcalli-clips.json`).then(setClipsX).catch(() => setClipsX(null)); getJson(`${REAL}/xolotlcalli-cadena.json`).then((c) => setCadenaX(TESORERIA_ENCENDIDA || STAND || SITIO ? c : { ...c, filas: (c.filas ?? []).filter((f: any) => f.id !== 'tesoreria') })).catch(() => setCadenaX(null)); if (STAND) getJson(`${REAL}/xolotlcalli-clips-aprobados.json`).then(setAprobadosX).catch(() => setAprobadosX(null)); } }, []);
 
   // -- what the person has chosen
   // what colours the states: nothing (the default), the richness of species, or the facilities-per-state metric. One at a time; a species shown on the map overrides it while it is shown.
