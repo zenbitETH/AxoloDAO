@@ -127,6 +127,15 @@ const abrirIndice = async (p) => { await p.click('[data-group-btn="especies"]');
     ok(badge === 'Ilustración generada con IA' && linea && /Créditos de la imagen/.test(linea.t) && autor.test(linea.t) && lic.test(linea.t) && (url === null ? linea.h.length === 0 : linea.h.includes(url)), `${slug}: the image has its badge and a credit line (${linea?.t.slice(0, 110)})`);
     await ctx.close();
   }
+  // in en and pt the badge, and the credit of an original (the same text), are in the reader's language, with no Spanish label left
+  for (const [ruta, rotulo, creditos] of [['/en/atlas/?especie=mexicanum', 'AI-generated illustration', 'Image credits'], ['/pt/atlas/?especie=mexicanum', 'Ilustração gerada por IA', 'Créditos da imagem']]) {
+    const { ctx, p } = await abrir(ruta);
+    await p.waitForSelector('#at-detalle'); await p.waitForTimeout(500);
+    const badge = await p.$eval('#at-detalle [data-etiqueta-imagen]', (e) => e.textContent.trim()).catch(() => null);
+    const linea = await p.$eval('#at-detalle [data-credito-imagen]', (e) => e.textContent.replace(/\s+/g, ' ')).catch(() => '');
+    ok(badge === rotulo && linea.includes(creditos) && linea.includes(rotulo) && !/generada con IA/i.test(badge + linea), `${ruta}: badge «${badge}», credit «${linea.slice(0, 80)}»`);
+    await ctx.close();
+  }
 }
 // the status scales: one figure per system with its aria-label; the filled circle is the category; DD shows the pill and no filled circle; a Mexican species with no NOM-059 says «No listada» and a species outside Mexico has no NOM row
 {
