@@ -1,7 +1,7 @@
 // The map's controls and the species-panel button against the detail drawer, in a real browser, on a species page in es and pt:
 // at 1440 and 390, with the card as it opens, reduced and closed, every control is either on top at its centre (a click reaches it)
 // or hidden (visibility: hidden, which also takes it out of the tab order), never covered and still focusable; the zoom buttons never
-// overlap the legend; a «Zoom out» MapLibre disables is disabled only because the map is at its minimum zoom (one «Zoom in» enables it,
+// overlap the legend, not even for one frame while the card closes at 1440; a «Zoom out» MapLibre disables is disabled only because the map is at its minimum zoom (one «Zoom in» enables it,
 // and it then zooms back out); and the page asks its own origin for no file the build lacks (a 404).
 //   node scripts/proto/test-controles-cajon.mjs http://127.0.0.1:4466
 const { chromium } = await import('playwright-core');
@@ -41,7 +41,19 @@ for (const ruta of ['/atlas/mexicanum/', '/pt/atlas/mexicanum/']) for (const w o
   const estados = [['al abrir', null], ['reducida', '#at-detalle button[data-expand]:visible'], ['cerrada', '#at-detalle button[data-close="detalle"]:visible']];
   let ultimo = null;
   for (const [estado, boton] of estados) {
-    if (boton) { const b = p.locator(boton).first(); if (!(await b.count())) { ok(false, `${ruta} ${w}: no hay botón para «${estado}»`); continue; } await b.click(); await p.waitForTimeout(500); }
+    if (boton) { const b = p.locator(boton).first(); if (!(await b.count())) { ok(false, `${ruta} ${w}: no hay botón para «${estado}»`); continue; }
+      if (estado === 'cerrada' && w === 1440) {
+        // while the card closes, legend and zoom both slide right: on every frame the legend stays left of the zoom (no overlap mid-flight)
+        const r = await p.evaluate((sel) => new Promise((listo) => {
+          const vis = (s) => [...document.querySelectorAll(s)].find((e) => e.getClientRects().length);
+          const leg = vis('.at-legend-wrap'), zoom = vis('.maplibregl-ctrl-top-right .maplibregl-ctrl-group'), huecos = [], t0 = performance.now();
+          const paso = () => { if (leg && zoom) huecos.push(Math.round(zoom.getBoundingClientRect().left - leg.getBoundingClientRect().right)); if (performance.now() - t0 < 800) requestAnimationFrame(paso); else listo({ cuadros: huecos.length, minimo: huecos.length ? Math.min(...huecos) : null }); };
+          vis(sel.replace(':visible', '')).click(); requestAnimationFrame(paso);
+        }), boton);
+        ok(r.cuadros > 0 && r.minimo >= 0, `${ruta} ${w} al cerrar: la leyenda no pasa sobre el zoom en ningún cuadro (${r.cuadros} cuadros, hueco mínimo ${r.minimo}px)`);
+        await p.waitForTimeout(200);
+      } else { await b.click(); await p.waitForTimeout(500); }
+    }
     const m = await controles(p); ultimo = m;
     for (const c of m.lista) ok(c.oculto || c.libre, `${ruta} ${w} ${estado}: «${c.nombre}» ${c.oculto ? 'oculto' : c.libre ? 'responde' : `tapado por ${c.tapa}`}`);
     ok(!m.choca, `${ruta} ${w} ${estado}: el zoom no se encima con la leyenda`);
