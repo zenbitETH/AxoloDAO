@@ -398,7 +398,15 @@ const claves = (o) => Object.keys(o).sort().join();
 ok(claves(uiText.es) === claves(uiText.en) && claves(uiText.es) === claves(uiText.pt), 'the UI words carry the same keys in es, en and pt');
 ok(['measures', 'evidence', 'countries', 'systems'].every((k) => claves(uiText.es[k]) === claves(uiText.en[k]) && claves(uiText.es[k]) === claves(uiText.pt[k])), 'and the same measures, evidence classes, countries and systems');
 ok(['es', 'en', 'pt'].every((l) => Object.values(uiText[l]).every((v) => typeof v !== 'string' || (v.length > 0 && !/^\s|\s$/.test(v)))), 'no UI word is empty or padded');
-ok(!/[ÁÉÍÓÚáéíóúñ¿¡]/.test(JSON.stringify(uiText.en)) , 'the English words carry no Spanish letters');
+// imageLabels is keyed by the Spanish label of creditos-imagenes.json; what is shown is its values
+ok(!/[ÁÉÍÓÚáéíóúñ¿¡]/.test(JSON.stringify({ ...uiText.en, imageLabels: Object.values(uiText.en.imageLabels) })) , 'the English words carry no Spanish letters');
+{
+  // the image badge (and an original's credit, which is the same text) comes in Spanish from the credits file: en and pt translate every one
+  const { default: CRED } = await import('../src/data/creditos-imagenes.json', { with: { type: 'json' } });
+  const rotulos = [...new Set(Object.values(CRED).flatMap((c) => [c.etiqueta, c.credito === c.etiqueta ? c.credito : null]).filter(Boolean))];
+  ok(rotulos.length > 0 && ['en', 'pt'].every((l) => rotulos.every((t) => uiText[l].imageLabels[t] && uiText[l].imageLabels[t] !== t)), `every image label has its own words in en and pt (${rotulos.join('; ')})`);
+  ok(Object.keys(uiText.es.imageLabels).length === 0, 'es shows the image label as the credits file writes it');
+}
 const comp = (f) => readFileSync(join(SITE, 'src/components/atlas', f), 'utf8');
 const tsx = ['Hud.tsx', 'IndexDrawer.tsx', 'DetailDrawer.tsx', 'StatePop.tsx', 'Legend.tsx'].map(comp).join('\n');
 ok(!/>\s*[A-ZÁÉÍÓÚ][a-záéíóúñ]+(\s[a-záéíóúñ]+)*\s*</.test(tsx), 'no component carries a visible sentence of its own: every word comes from the i18n tables');
