@@ -196,7 +196,7 @@ export function DetailDrawer(p: Props) {
         ))}
         {rangoF?.properties.potential && <p class="at-note" data-potential>{ui.legendPotential}</p>}
         {desc ? <div class="at-descw"><p class={descAbierta ? 'at-desc' : 'at-desc at-clamp3'} lang={descLang} data-desc>{desc}</p>{desc.length > 220 && <button type="button" class="at-moreb" data-leer-mas aria-expanded={descAbierta ? 'true' : 'false'} onClick={() => setDescAbierta(!descAbierta)}>{descAbierta ? ui.readLess : ui.readMore}</button>}</div> : <p class="at-note" data-no-text>{ui.noText}</p>}
-        {hero && credito && <p class="at-note at-credito" data-credito-imagen>{ui.imageCredits}: {partesDeCredito(credito.credito, credito.autor, credito.url).map((x) => typeof x === 'string' ? x : <a href={x.url} target="_blank" rel="noopener noreferrer">{x.texto}</a>)}</p>}
+        {hero && credito && <p class="at-note at-credito" data-credito-imagen>{ui.imageCredits}: {partesDeCredito(ui.imageLabels[credito.credito] ?? credito.credito, credito.autor, credito.url).map((x) => typeof x === 'string' ? x : <a href={x.url} target="_blank" rel="noopener noreferrer">{x.texto}</a>)}</p>}
       </>
     );
   };
@@ -356,7 +356,7 @@ export function DetailDrawer(p: Props) {
       </button>
       <div class="at-sheet">
         <div class="at-hero">
-          {hero ? <><img src={`/species/${hero}`} alt={t.scientificName} decoding="async" style={HERO_FOCUS_Y[it.slug] != null ? { objectPosition: `${HERO_FOCUS_X[it.slug] ?? 50}% ${HERO_FOCUS_Y[it.slug]}%` } : undefined} />{credito?.etiqueta && <span class="at-genlbl" data-etiqueta-imagen>{credito.etiqueta}</span>}</> : (
+          {hero ? <><img src={`/species/${hero}`} alt={t.scientificName} decoding="async" style={HERO_FOCUS_Y[it.slug] != null ? { objectPosition: `${HERO_FOCUS_X[it.slug] ?? 50}% ${HERO_FOCUS_Y[it.slug]}%` } : undefined} />{credito?.etiqueta && <span class="at-genlbl" data-etiqueta-imagen>{ui.imageLabels[credito.etiqueta] ?? credito.etiqueta}</span>}</> : (
             <div class="at-ph" style={{ background: `radial-gradient(circle at 50% 60%, ${it.accent}44, transparent 70%)` }}><small>{ui.imagePending}</small></div>
           )}
         </div>
