@@ -582,7 +582,7 @@ const dictionaries: Record<Locale, Dict> = {
     'species.filter.iucn': 'Status UICN',
     'species.filter.state': 'Estado',
     'species.detail.full': 'Ver ficha completa',
-    'species.modal.habitat': 'Hábitat',
+    'species.modal.habitat': 'Habitat',
     'species.modal.distribution': 'Distribuição',
     'species.modal.threats': 'Ameaças',
     'species.modal.references': 'Referências',

@@ -15,14 +15,14 @@ export const IUCN_COLORS: Record<string, string> = {
 
 export const IUCN_LABELS: Record<string, Record<'es' | 'en' | 'pt', string>> = {
   EX: { es: 'Extinta', en: 'Extinct', pt: 'Extinta' },
-  EW: { es: 'Extinta en estado silvestre', en: 'Extinct in the wild', pt: 'Extinta na natureza' },
-  CR: { es: 'En peligro crítico', en: 'Critically endangered', pt: 'Criticamente ameaçada' },
-  EN: { es: 'En peligro', en: 'Endangered', pt: 'Em perigo' },
+  EW: { es: 'Extinta en estado silvestre', en: 'Extinct in the wild', pt: 'Extinta na Natureza' },
+  CR: { es: 'En peligro crítico', en: 'Critically endangered', pt: 'Criticamente em Perigo' },
+  EN: { es: 'En peligro', en: 'Endangered', pt: 'Em Perigo' },
   VU: { es: 'Vulnerable', en: 'Vulnerable', pt: 'Vulnerável' },
-  NT: { es: 'Casi amenazada', en: 'Near threatened', pt: 'Quase ameaçada' },
-  LC: { es: 'Preocupación menor', en: 'Least concern', pt: 'Menor preocupação' },
-  DD: { es: 'Datos deficientes', en: 'Data deficient', pt: 'Dados insuficientes' },
-  NE: { es: 'No evaluada', en: 'Not evaluated', pt: 'Não avaliada' },
+  NT: { es: 'Casi amenazada', en: 'Near threatened', pt: 'Quase Ameaçada' },
+  LC: { es: 'Preocupación menor', en: 'Least concern', pt: 'Menos Preocupante' },
+  DD: { es: 'Datos deficientes', en: 'Data deficient', pt: 'Dados Insuficientes' },
+  NE: { es: 'No evaluada', en: 'Not evaluated', pt: 'Não Avaliada' },
 };
 
 export const STRINGS: Record<'es' | 'en' | 'pt', Record<string, string>> = {
@@ -46,7 +46,7 @@ export const STRINGS: Record<'es' | 'en' | 'pt', Record<string, string>> = {
   },
   pt: {
     map: 'Mapa', grid: 'Espécies', all: 'Todas', states: 'Estados', search: 'Buscar espécie...',
-    description: 'Descrição', habitat: 'Hábitat', distribution: 'Localização', threats: 'Ameaças', references: 'Referências',
+    description: 'Descrição', habitat: 'Habitat', distribution: 'Localização', threats: 'Ameaças', references: 'Referências',
     feeding: 'Alimentação',
     nstates: 'estados', endemic: 'Endêmica do México', protected: 'Presente em ANP', viewFull: 'Ver ficha completa', close: 'Fechar',
     iucnFilter: 'Status UICN', clear: 'Limpar', searchAria: 'Buscar espécie',
