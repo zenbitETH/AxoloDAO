@@ -1,7 +1,7 @@
 // The atlas in a real browser, reproducible from the branch: `npm run test:atlas:browser`.
 //   1. the build with every flag off, and `test-atlas.mjs --dist --browser` on it (the map renders, nothing leaves the origin, the facilities popup and table, the North America units, and the NC-flag and stub-registry behaviour);
 //   2. a build with the sample-data flags (PUBLIC_ATLAS_NC=1, PUBLIC_ATLAS_SAMPLE=1) in a scratch folder, served locally, and the proto browser suite (scripts/proto/test-*.mjs) run against it: the panel, the drawers, the markers, the legend, the species chips, the info icon.
-//   3. the axolodao.org build (`npm run build:sitio`; needs the the data repository checkout at BRAIN_HUB_DATOS or ~/Documents/GitHub/the data repository) and scripts/proto/test-sitio.mjs on it.
+//   3. the axolodao.org build (`npm run build:sitio`; needs the the data repository checkout at BRAIN_HUB_DATOS or ~/Documents/GitHub/the data repository) and scripts/proto/test-sitio.mjs and test-controles-cajon.mjs on it.
 // It needs Chrome or Chromium (CHROME_PATH or the usual places) and takes several minutes. Exit 1 on the first suite that fails, after running the rest.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -52,7 +52,10 @@ console.log('\n== 3 · the axolodao.org build (npm run build:sitio) and its brow
     paso('npm run build:sitio (the three data files at their named commits, sha256 checked, copies removed after)', hecho && existsSync(join(salidaSitio, 'atlas/index.html')));
     if (hecho) {
       const { servidor, base } = await servirEstatico(salidaSitio);
-      try { paso('test-sitio', await correrAsync('node', ['scripts/proto/test-sitio.mjs', base])); } finally { servidor.close(); }
+      try {
+        paso('test-sitio', await correrAsync('node', ['scripts/proto/test-sitio.mjs', base]));
+        paso('test-controles-cajon', await correrAsync('node', ['scripts/proto/test-controles-cajon.mjs', base]));
+      } finally { servidor.close(); }
     }
     paso('the build left no pilot data file in public/', !['xolotlcalli-ficha.json', 'xolotlcalli-clips.json', 'xolotlcalli-cadena.json'].some((f) => existsSync(join(SITE, 'public/atlas/real', f))));
   } finally {

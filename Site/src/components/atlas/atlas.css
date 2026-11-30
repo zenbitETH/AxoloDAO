@@ -690,3 +690,21 @@ span.at-efte { text-decoration: dotted underline; cursor: help; }
   .at-right .at-hero { height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .at-legend-wrap[data-hoja="1"] .at-legend, .at-creditos { transition: none; } }
+
+/* 29-nov: the map's controls and the species button never sit under the detail drawer. On a wide screen the zoom buttons move to the
+   left of the open card, as the legend does; while the card is expanded over the whole map, or a phone's sheet is pulled to full,
+   the controls are hidden (visibility takes them out of the tab order too) and come back when the card is reduced or closed. */
+/* the zoom moves on the legend's exact timing (.at-legend-wrap: right .22s), so the 44px between them holds on every frame; at .24s the
+   legend caught up with the zoom and ran over it by up to 14px for two or three frames while the card closed */
+.at-ui .maplibregl-ctrl-top-right { transition: right .22s cubic-bezier(.23,1,.32,1); }
+.at-ui[data-detalle="1"] .maplibregl-ctrl-top-right { right: calc(var(--detail-w) + 2 * var(--gap)); }
+/* the legend keeps the room it leaves the zoom group with the card closed (right 52px against the zoom's 8px: 44px) */
+.at-ui[data-detalle="1"] .at-legend-wrap { right: calc(var(--detail-w) + 2 * var(--gap) + 44px); }
+.at-ui[data-detalle="1"][data-expanded="1"] .maplibregl-ctrl-top-right, .at-ui[data-detalle="1"][data-expanded="1"] .at-openpanel { visibility: hidden; }
+@media (max-width: 720px), (max-width: 1100px) and (orientation: portrait) {
+  .at-ui[data-detalle="1"] .maplibregl-ctrl-top-right { right: 8px; }
+  .at-ui[data-detalle="1"] .at-legend-wrap { right: auto; }
+  .at-ui[data-detalle="1"][data-expanded="1"] .maplibregl-ctrl-top-right, .at-ui[data-detalle="1"][data-expanded="1"] .at-openpanel { visibility: visible; }
+  .at-ui[data-sheet-snap="full"] .maplibregl-ctrl-top-right, .at-ui[data-sheet-snap="full"] .at-openpanel { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .at-ui .maplibregl-ctrl-top-right { transition: none; } }
