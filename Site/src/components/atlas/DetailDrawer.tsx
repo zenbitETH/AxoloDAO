@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { claseDeEvidencia } from '@/lib/atlasSpecies.mjs';
 import { HERO_IMAGE_FILE, HERO_FOCUS_X, HERO_FOCUS_Y } from '@/components/species/heroImages';
 import CREDITOS from '@/data/creditos-imagenes.json';
-import { partesDeCredito } from '@/lib/creditosImagenes.mjs';
+import { partesDeCredito, traducirCredito } from '@/lib/creditosImagenes.mjs';
 import { IUCN_COLORS, IUCN_LABELS } from '@/components/species/strings';
 import type { AtlasText } from '@/lib/atlasText';
 import { Grip } from './Grip';
@@ -196,7 +196,7 @@ export function DetailDrawer(p: Props) {
         ))}
         {rangoF?.properties.potential && <p class="at-note" data-potential>{ui.legendPotential}</p>}
         {desc ? <div class="at-descw"><p class={descAbierta ? 'at-desc' : 'at-desc at-clamp3'} lang={descLang} data-desc>{desc}</p>{desc.length > 220 && <button type="button" class="at-moreb" data-leer-mas aria-expanded={descAbierta ? 'true' : 'false'} onClick={() => setDescAbierta(!descAbierta)}>{descAbierta ? ui.readLess : ui.readMore}</button>}</div> : <p class="at-note" data-no-text>{ui.noText}</p>}
-        {hero && credito && <p class="at-note at-credito" data-credito-imagen>{ui.imageCredits}: {partesDeCredito(ui.imageLabels[credito.credito] ?? credito.credito, credito.autor, credito.url).map((x) => typeof x === 'string' ? x : <a href={x.url} target="_blank" rel="noopener noreferrer">{x.texto}</a>)}</p>}
+        {hero && credito && <p class="at-note at-credito" data-credito-imagen>{ui.imageCredits}: {partesDeCredito(traducirCredito(credito.credito, ui.imageLabels, ui.creditPhrases), credito.autor, credito.url, ui.sourceShort).map((x) => typeof x === 'string' ? x : <a href={x.url} target="_blank" rel="noopener noreferrer">{x.texto}</a>)}</p>}
       </>
     );
   };

@@ -1,15 +1,22 @@
 // The images of the species and their credits: pure data and checks, so the drawer and scripts/test-atlas.mjs read the same rules.
 // A credit is the line the person reads under «Créditos de la imagen»: the base photo's author, its licence and its link, and that the picture is a generated illustration.
 
-/** The credit line as text with the source's name linked: the address is not printed, the author's name (the part of the author before a parenthesis) is the link. A credit with no address (an original) is plain text. */
-export function partesDeCredito(credito, autor, url) {
+/** The credit line as text with the source's name linked: the address is not printed, the author's name (the part of the author before a parenthesis) is the link. A credit with no address (an original) is plain text. When the author's name is not in the line, the link is the word `fuente` (the drawer passes the language's own word). */
+export function partesDeCredito(credito, autor, url, fuente = 'fuente') {
   let texto = String(credito);
   if (!url) return [texto];
   texto = texto.split(` (${url})`).join('').split(url).join('');
   const nombre = String(autor).replace(/\s*\(.*\)\s*$/, '');
   const i = texto.indexOf(nombre);
-  if (i < 0) return [texto, ' ', { texto: 'fuente', url }];
+  if (i < 0) return [texto, ' ', { texto: fuente, url }];
   return [texto.slice(0, i), { texto: nombre, url }, texto.slice(i + nombre.length)].filter((x) => x !== '');
+}
+
+/** A credit in the reader's language. `etiquetas`: whole Spanish credits → their translation (an original's credit is its badge); `frases`: [Spanish, translation] pairs for the fixed words of a composite credit («Foto base», «dominio público», «modificada: …»). The author, the licence id, the link and the scientific name are not in any pair, so they stay as written. */
+export function traducirCredito(credito, etiquetas = {}, frases = []) {
+  const c = String(credito);
+  if (etiquetas[c]) return etiquetas[c];
+  return frases.reduce((t, [de, a]) => t.split(de).join(a), c);
 }
 
 /** What is wrong with the images of a build. `slugs`: the atlas species; `archivos`: the files in public/species; `hero`: slug → file; `creditos`: slug → credit. Empty when every species has an image and a credit, no file lacks a credit, and a base that asks for attribution shows its author and link. */

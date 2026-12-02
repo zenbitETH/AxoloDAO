@@ -74,10 +74,12 @@ const nuevo = {
 // the full-screen atlas (13-nov): the link to the tables page, the credits of the map, the legend as a sheet
 // imageLabels: the badge of an image comes from creditos-imagenes.json in Spanish; each language translates it by that Spanish text
 // (the Portuguese wording waits for a native reader), and es shows it as it is
+// creditPhrases: the fixed words of a composite credit (base photo, licence, AI modification), [Spanish, translation]; the author, licence id,
+// link and scientific name stay as written. Legal note 70 (2-Dec-2026): en may ship; pt waits for its native reader, so it shows the Spanish
 const pantalla = {
-  es: { tablasLink: 'Ver en tablas', tablasTitle: 'Los datos del atlas en tablas, con su fecha, fuentes y licencias', credits: 'Créditos', legendClose: 'Cerrar la leyenda', imageLabels: {} as Record<string, string> },
-  en: { tablasLink: 'View as tables', tablasTitle: 'The atlas data as tables, with its date, sources and licences', credits: 'Credits', legendClose: 'Close the legend', imageLabels: { 'Ilustración generada con IA': 'AI-generated illustration' } as Record<string, string> },
-  pt: { tablasLink: 'Ver em tabelas', tablasTitle: 'Os dados do atlas em tabelas, com sua data, fontes e licenças', credits: 'Créditos', legendClose: 'Fechar a legenda', imageLabels: { 'Ilustración generada con IA': 'Ilustração gerada por IA' } as Record<string, string> },
+  es: { tablasLink: 'Ver en tablas', tablasTitle: 'Los datos del atlas en tablas, con su fecha, fuentes y licencias', credits: 'Créditos', legendClose: 'Cerrar la leyenda', imageLabels: {} as Record<string, string>, creditPhrases: [] as [string, string][] },
+  en: { tablasLink: 'View as tables', tablasTitle: 'The atlas data as tables, with its date, sources and licences', credits: 'Credits', legendClose: 'Close the legend', imageLabels: { 'Ilustración generada con IA': 'AI-generated illustration', 'Ilustración generada con IA a partir de un original propio de Zenbit': 'AI-generated illustration based on an original by Zenbit' } as Record<string, string>, creditPhrases: [['Foto base: ', 'Base photo: '], ['dominio público', 'public domain'], ['modificada: ilustración generada con IA', 'modified: AI-generated illustration']] as [string, string][] },
+  pt: { tablasLink: 'Ver em tabelas', tablasTitle: 'Os dados do atlas em tabelas, com sua data, fontes e licenças', credits: 'Créditos', legendClose: 'Fechar a legenda', imageLabels: { 'Ilustración generada con IA': 'Ilustração gerada por IA' } as Record<string, string>, creditPhrases: [] as [string, string][] },
 };
 const es = { ...esBase, ...nuevo, ...pantalla.es };
 // English and Portuguese of the flat keys: the communications team, the communications repository fe84e42 (19-Oct-2026), applied as given except the four country strings, whose preposition now comes from the countriesIn / countriesOf vocabularies
