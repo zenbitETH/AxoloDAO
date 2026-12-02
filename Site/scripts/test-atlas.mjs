@@ -31,7 +31,8 @@ import { FILA_PILOTO } from './lib/fila-piloto.mjs';
 import { ESCALA_UICN, ESCALA_NOM, estadoUicn, estadoNom, estatusNacionales, contraste, colorDeTexto } from '../src/lib/estatusEscala.mjs';
 import { lineaDeCierre } from '../src/lib/instalacionesCierre.mjs';
 const IUCN_COLORS_T = { EX: '#666', EW: '#888', CR: '#E85D75', EN: '#D4925F', VU: '#F4E8C8', NT: '#9CCC9C', LC: '#009C9C', DD: '#888', NE: '#666' };   // src/components/species/strings.ts, checked equal below
-import { validarCreditos, partesDeCredito } from '../src/lib/creditosImagenes.mjs';
+import * as creditosImagenes from '../src/lib/creditosImagenes.mjs';
+const { validarCreditos, partesDeCredito, traducirCredito } = creditosImagenes;
 import { ARCHIVOS, archivosDelSitio, instantanea, PERMITIDAS as PERMITIDAS_SNAPSHOT } from '../src/lib/atlasSnapshot.mjs';
 import { ICONOS } from '../src/lib/iconosInstalaciones.mjs';
 import { abanico as abanicoDe, separar, prepararInstalaciones, instalacionesDeEspecie } from '../src/lib/atlasInstalaciones.mjs';
@@ -399,14 +400,26 @@ ok(claves(uiText.es) === claves(uiText.en) && claves(uiText.es) === claves(uiTex
 ok(['measures', 'evidence', 'countries', 'systems'].every((k) => claves(uiText.es[k]) === claves(uiText.en[k]) && claves(uiText.es[k]) === claves(uiText.pt[k])), 'and the same measures, evidence classes, countries and systems');
 ok(['es', 'en', 'pt'].every((l) => Object.values(uiText[l]).every((v) => typeof v !== 'string' || (v.length > 0 && !/^\s|\s$/.test(v)))), 'no UI word is empty or padded');
 // imageLabels is keyed by the Spanish label of creditos-imagenes.json; what is shown is its values
-ok(!/[ÁÉÍÓÚáéíóúñ¿¡]/.test(JSON.stringify({ ...uiText.en, imageLabels: Object.values(uiText.en.imageLabels) })) , 'the English words carry no Spanish letters');
+ok(!/[ÁÉÍÓÚáéíóúñ¿¡]/.test(JSON.stringify({ ...uiText.en, imageLabels: Object.values(uiText.en.imageLabels), creditPhrases: (uiText.en.creditPhrases ?? []).map(([, a]) => a) })) , 'the English words carry no Spanish letters');
 {
   // the image badge (and an original's credit, which is the same text) comes in Spanish from the credits file: en and pt translate every one
   const { default: CRED } = await import('../src/data/creditos-imagenes.json', { with: { type: 'json' } });
   const rotulos = [...new Set(Object.values(CRED).flatMap((c) => [c.etiqueta, c.credito === c.etiqueta ? c.credito : null]).filter(Boolean))];
   ok(rotulos.length > 0 && ['en', 'pt'].every((l) => rotulos.every((t) => uiText[l].imageLabels[t] && uiText[l].imageLabels[t] !== t)), `every image label has its own words in en and pt (${rotulos.join('; ')})`);
   ok(Object.keys(uiText.es.imageLabels).length === 0, 'es shows the image label as the credits file writes it');
+  // a composite credit (base photo, licence, link, AI modification): en translates its fixed words and keeps the author, the licence id,
+  // the link and the scientific name; pt waits for its native reader and es is the file itself (legal note 70, 2-Dec-2026)
+  const traducir = typeof traducirCredito === 'function' ? traducirCredito : () => null;
+  const compuestos = Object.values(CRED).filter((c) => c.credito !== c.etiqueta);
+  const enC = compuestos.map((c) => ({ c, t: traducir(c.credito, uiText.en.imageLabels, uiText.en.creditPhrases) }));
+  const sinPropios = ({ c, t }) => [String(c.autor).replace(/\s*\(.*\)\s*$/, ''), c.url, ...(String(c.credito).match(/\(A\. [a-z]+\)/g) ?? [])].filter(Boolean).reduce((s, x) => s.split(x).join(''), String(t));
+  ok(compuestos.length > 0 && enC.every((x) => typeof x.t === 'string' && x.t !== x.c.credito && !/[ÁÉÍÓÚáéíóúñ¿¡]|foto base|modificada|dominio|ilustraci|generada|a partir|propio/i.test(sinPropios(x))), `every composite credit reads in English in en, with no Spanish word left (${compuestos.length} credits)`);
+  ok(enC.every(({ c, t }) => typeof t === 'string' && t.includes(String(c.autor).replace(/\s*\(.*\)\s*$/, '')) && (!c.url || t.includes(c.url)) && (!/^CC/.test(c.licencia) || t.includes(c.licencia)) && (String(c.credito).match(/\(A\. [a-z]+\)/g) ?? []).every((n) => t.includes(n))), 'and keeps the author, the link, the CC licence id and the scientific name as written');
+  ok(enC.every(({ c, t }) => !c.url || partesDeCredito(String(t), c.autor, c.url, 'source').some((x) => x?.url === c.url)), 'the translated credit still links its source');
+  ok(uiText.es.creditPhrases.length === 0 && uiText.pt.creditPhrases.length === 0 && compuestos.every((c) => traducir(c.credito, uiText.pt.imageLabels, uiText.pt.creditPhrases) === c.credito), 'es and pt show the composite credit as the file writes it (pt waits for its native reader)');
+  ok(JSON.stringify(partesDeCredito('Base photo: x', 'Nadie', 'https://x.org/p', 'source')) === JSON.stringify(['Base photo: x', ' ', { texto: 'source', url: 'https://x.org/p' }]) && partesDeCredito('x', 'Nadie', 'https://x.org/p').at(-1).texto === 'fuente', 'a credit without its author\'s name links the source with the word it is given (fuente by default)');
 }
+ok(/partesDeCredito\(traducirCredito\(credito\.credito, ui\.imageLabels, ui\.creditPhrases\), credito\.autor, credito\.url, ui\.sourceShort\)/.test(readFileSync(join(SITE, 'src/components/atlas/DetailDrawer.tsx'), 'utf8')), 'the drawer translates the credit and names the source with ui.sourceShort');
 const comp = (f) => readFileSync(join(SITE, 'src/components/atlas', f), 'utf8');
 const tsx = ['Hud.tsx', 'IndexDrawer.tsx', 'DetailDrawer.tsx', 'StatePop.tsx', 'Legend.tsx'].map(comp).join('\n');
 ok(!/>\s*[A-ZÁÉÍÓÚ][a-záéíóúñ]+(\s[a-záéíóúñ]+)*\s*</.test(tsx), 'no component carries a visible sentence of its own: every word comes from the i18n tables');

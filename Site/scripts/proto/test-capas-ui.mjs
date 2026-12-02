@@ -136,6 +136,14 @@ const abrirIndice = async (p) => { await p.click('[data-group-btn="especies"]');
     ok(badge === rotulo && linea.includes(creditos) && linea.includes(rotulo) && !/generada con IA/i.test(badge + linea), `${ruta}: badge «${badge}», credit «${linea.slice(0, 80)}»`);
     await ctx.close();
   }
+  // a composite credit (base photo under CC BY): en reads it in English and keeps the author's link; pt shows the Spanish until its native reader
+  for (const [ruta, debe, noDebe] of [['/en/atlas/?especie=lermaense', /Base photo: Tiia Monto \(A\. mexicanum\), CC BY 4\.0, modified: AI-generated illustration/, /Foto base|modificada|generada/], ['/pt/atlas/?especie=lermaense', /Foto base: Tiia Monto \(A\. mexicanum\), CC BY 4\.0, modificada: ilustración generada con IA/, /Base photo/]]) {
+    const { ctx, p } = await abrir(ruta);
+    await p.waitForSelector('#at-detalle'); await p.waitForTimeout(500);
+    const r = await p.$eval('#at-detalle [data-credito-imagen]', (e) => ({ t: e.textContent.replace(/\s+/g, ' '), h: [...e.querySelectorAll('a')].map((a) => a.href) })).catch(() => ({ t: '', h: [] }));
+    ok(debe.test(r.t) && !noDebe.test(r.t) && r.h.includes('https://commons.wikimedia.org/wiki/File:Axolotl_in_Tierpark_Hellabrunn.jpg'), `${ruta}: composite credit «${r.t.slice(0, 110)}»`);
+    await ctx.close();
+  }
 }
 // the status scales: one figure per system with its aria-label; the filled circle is the category; DD shows the pill and no filled circle; a Mexican species with no NOM-059 says «No listada» and a species outside Mexico has no NOM row
 {
