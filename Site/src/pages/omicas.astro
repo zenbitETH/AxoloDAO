@@ -48,7 +48,6 @@
   button[disabled] { opacity: 0.7; cursor: progress; }
   .estado { min-height: 1.55em; margin: 0; font-size: 15px; }
   .estado.error { color: var(--error); font-weight: 500; }
-  .nota { margin: 20px 0 0; font-size: 14px; color: var(--suave); }
 </style>
 </head>
 <body>
@@ -62,7 +61,6 @@
     <button type="submit">Abrir la libreta</button>
     <p id="estado" class="estado" role="status" aria-live="polite"></p>
   </form>
-  <p class="nota">La libreta se abre aquí, en tu navegador: la contraseña no se manda a ningún servidor. Tu avance se guarda sólo en este navegador. Las tipografías vienen de Google Fonts y, si enciendes R, el programa se baja de webr.r-wasm.org: esos servicios ven tu dirección IP. El contenido está en revisión y no se ha publicado: úsalo sólo para revisarlo y no lo compartas.</p>
 </main>
 <script type="module" is:inline>
   // libreta.cifrada = version (1 byte, 1) · salt (16) · iv (12) · AES-256-GCM of the gzip of the notebook's HTML.
