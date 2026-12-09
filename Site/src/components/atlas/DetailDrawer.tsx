@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { claseDeEvidencia } from '@/lib/atlasSpecies.mjs';
 import { HERO_IMAGE_FILE, HERO_FOCUS_X, HERO_FOCUS_Y } from '@/components/species/heroImages';
 import CREDITOS from '@/data/creditos-imagenes.json';
+import MEDIOS from '@/data/alimentacion-medios.json';
+import PRESA_FOTO from '@/data/presas-fotos.json';
+import REDES from '@/data/redes-especies.json';
+import { REEL_ATLAS, posterReelAtlas } from '@/lib/reelAtlas';
 import { partesDeCredito } from '@/lib/creditosImagenes.mjs';
 import { IUCN_COLORS, IUCN_LABELS } from '@/components/species/strings';
 import type { AtlasText } from '@/lib/atlasText';
@@ -12,8 +16,8 @@ import { EstadoConservacion } from './EscalaEstatus';
 import { conPais, type UiText } from './uiText';
 import type { Alimentacion, Ficha, Fte, Item, Locale, Snap } from './types';
 
-export type Tab = 'resumen' | 'alimentacion' | 'medidas' | 'clips' | 'fuentes';
-const TABS: [Tab, keyof UiText][] = [['resumen', 'tabSummary'], ['alimentacion', 'tabFeeding'], ['medidas', 'tabMeasures'], ['fuentes', 'tabSources']];
+export type Tab = 'resumen' | 'alimentacion' | 'medidas' | 'clips' | 'redes' | 'fuentes';
+const TABS: [Tab, keyof UiText][] = [['resumen', 'tabSummary'], ['alimentacion', 'tabFeeding'], ['medidas', 'tabMeasures'], ['redes', 'tabSocial'], ['fuentes', 'tabSources']];
 const TAB_CLIPS: [Tab, keyof UiText] = ['clips', 'tabClips'];
 
 interface Props {
@@ -70,13 +74,30 @@ interface Celda { id: string; label: string; value: string | null; color?: strin
 
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
+// the pictures the reels and carousels already used (src/data/alimentacion-medios.json, presas-fotos.json) and the published pieces of each species (redes-especies.json)
+type L3 = Record<Locale, string>;
+interface Foto { archivo?: string; ancho?: number; alto?: number; autor: string | null; licencia: string; licenciaUrl: string | null; pagina: string }
+interface Medio {
+  escena?: { archivo: string; ancho: number; alto: number; tipo: 'ia' | 'composicion'; nota: L3; fotos?: (Foto & { que: L3 })[] };
+  ambientes?: (Foto & { archivo: string; ancho: number; alto: number; que: L3 })[]; ambientesNota?: L3;
+  presas?: { tipo: 'dato' | 'supuesto'; grupos: { key: number; name: L3; nombres?: { wild?: L3[]; captive?: L3[] } }[]; fuente: string };
+}
+interface Pieza { id: string; especies: string[]; propia: boolean; fecha: string; youtube?: string; poster?: string; instagram?: string; tipo?: 'reel' | 'carrusel'; titulo?: string; soloEnlace?: boolean }
+const MEDIO = (MEDIOS as unknown as { especies: Record<string, Medio> }).especies;
+const FOTO_PRESA = PRESA_FOTO as unknown as Record<string, Foto & { archivo: string; ancho: number; alto: number }>;
+const PIEZAS = (REDES as unknown as { piezas: Pieza[] }).piezas;
+const FECHA_LOC: Record<Locale, string> = { es: 'es-MX', en: 'en-US', pt: 'pt-BR' };
+const sitioDe = (u: string) => (u.includes('inaturalist') ? 'iNaturalist' : 'Wikimedia Commons');
+const fuera = { target: '_blank', rel: 'noopener noreferrer' } as const;
+
 export function DetailDrawer(p: Props) {
   const { ui, item: it } = p;
   const cerrar = useRef<HTMLButtonElement>(null);
   const [fija, setFija] = useState<string | null>(null);        // the cell pinned open by a tap or a click
   const [asoma, setAsoma] = useState<string | null>(null);      // the cell under the pointer
   const [paises, setPaises] = useState<Record<string, boolean>>({});
-  useEffect(() => { setFija(null); setAsoma(null); setPaises({}); }, [it.slug, p.tab]);
+  const [suena, setSuena] = useState<string | null>(null);      // the YouTube video playing in the «En redes» tab: nothing loads from YouTube before the press
+  useEffect(() => { setFija(null); setAsoma(null); setPaises({}); setSuena(null); }, [it.slug, p.tab]);
   useEffect(() => { cerrar.current?.focus({ preventScroll: true }); }, [it.slug]);
 
   const t = it.t;
@@ -203,15 +224,47 @@ export function DetailDrawer(p: Props) {
 
   // the actual prey names under a group (wild and captive), when the bundle carries them (Site & Data is adding them): a short list, never a placeholder
   const nombresDe = (g: any) => !!(g.nombres?.wild?.length || g.nombres?.captive?.length);
+  const creditoFoto = (x: Foto, enLinea = false) => {
+    const lic = x.licencia === 'Dominio público' ? ui.publicDomain : x.licencia;
+    const cuerpo = <>{enLinea ? '' : `${ui.photoBy}: `}<a href={x.pagina} {...fuera}>{x.autor ?? sitioDe(x.pagina)}</a>, {x.licenciaUrl ? <a href={x.licenciaUrl} {...fuera}>{lic}</a> : lic}</>;
+    return enLinea ? cuerpo : <small class="at-credito-foto">{cuerpo}</small>;
+  };
   const alimentacion = () => {
     // Site & Data's diet rows (a draft until reviewed), else the site's own curated feeding text split into «in the wild» and «in captivity»
     const trozos = (it.alimentacion ?? '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
     const cautiverio = trozos.find((x) => /^En cautiverio/i.test(x)), silvestre = trozos.find((x) => !/^En cautiverio/i.test(x));
     const a: Alimentacion | null = f?.diet || f?.dietCaptive
       ? { wild: f.diet?.es ?? null, captive: f.dietCaptive?.es ?? null, draft: [f.diet, f.dietCaptive].some((x) => x?.review === 'draft'), source: [f.diet?.src, f.dietCaptive?.src].filter(Boolean).join(' · ') || null }
-      : it.alimentacion ? { wild: silvestre?.replace(/^En su h[aá]bitat natural:\s*/i, '') ?? null, captive: cautiverio?.replace(/^En cautiverio:\s*/i, '') ?? null, draft: false, source: null } : null;
+      : it.alimentacion ? { wild: silvestre ? cap(silvestre.replace(/^En su h[aá]bitat natural:\s*/i, '')) : null, captive: cautiverio ? cap(cautiverio.replace(/^En cautiverio:\s*/i, '')) : null, draft: false, source: null } : null;
+    const medio = MEDIO[it.slug];
+    // the groups of the bundle; a species without any takes those its carousel showed (rivulare: the study; the PACE species: examples of «small invertebrates»)
+    const grupos: any[] = f?.prey?.length ? f.prey : medio?.presas?.grupos ?? [];
+    const deMedio = !f?.prey?.length && !!medio?.presas;
+    const L = (x: L3) => x[p.locale] ?? x.es;
+    // the expanded view sets the pictures on the left and the words on the right: with one row of prey the habitats go right, under the prey, so the two columns come out even
+    const ambDerecha = !!medio?.escena && grupos.length <= 6;
+    const ambientes = medio?.ambientes && (
+          <section class="at-ali-amb">
+            <h4>{ui.habitats}</h4>
+            <div class="at-ambientes" data-ambientes>
+              {medio.ambientes.map((x) => <figure><img src={x.archivo} width={x.ancho} height={x.alto} alt={L(x.que)} loading="lazy" decoding="async" /><figcaption>{L(x.que)}{creditoFoto(x)}</figcaption></figure>)}
+            </div>
+            {medio.ambientesNota && <p class="at-note">{L(medio.ambientesNota)}</p>}
+          </section>
+    );
     return (
-      <>
+      <div class="at-ali" data-ali-medios={medio?.escena || medio?.ambientes ? '1' : undefined}>
+        <div class="at-ali-col at-ali-medios">
+        {medio?.escena && (
+          <figure class="at-escena" data-escena={medio.escena.tipo}>
+            <div class="at-escena-img"><img src={medio.escena.archivo} width={medio.escena.ancho} height={medio.escena.alto} alt={t.scientificName} loading="lazy" decoding="async" /><span class="at-genlbl">{ui.generatedLabel}</span></div>
+            <figcaption>{L(medio.escena.nota)}{medio.escena.fotos && <> {ui.scenePrey}: {medio.escena.fotos.map((x, i) => <>{i ? '; ' : ''}{L(x.que)}, {creditoFoto(x, true)}</>)}.</>}</figcaption>
+          </figure>
+        )}
+        {!ambDerecha && ambientes}
+        </div>
+        <div class="at-ali-col at-ali-datos">
+        <section class="at-ali-dieta">
         {!a || (!a.wild && !a.captive) ? <p class="at-note">{ui.noFeeding}</p> : (
           <>
             {a.draft && <p class="at-sample" title={ui.draftNote}>{ui.draft}</p>}
@@ -221,20 +274,32 @@ export function DetailDrawer(p: Props) {
             </div>
           </>
         )}
-        {(f?.prey ?? []).some((g) => nombresDe(g)) && <h4>{ui.preyGroups}</h4>}
+        </section>
+        <section class="at-ali-presas">
+        {grupos.length > 0 && <h4>{deMedio && medio?.presas?.tipo === 'supuesto' ? ui.preyAssumed : ui.preyGroups}</h4>}
         <div class="at-prey" data-prey>
-          {(f?.prey ?? []).filter((g) => nombresDe(g)).map((g) => (
-            <figure class="at-tile" data-prey-group={g.key}>
-              <figcaption>{nombreGrupo(g)}{g.contexts.length === 1 && g.contexts[0] === 'captive' ? ` (${ui.feedCaptive.toLowerCase()})` : ''}</figcaption>
-              {nombresDe(g) && (
-                <div class="at-pn" data-prey-names>
-                  {(['wild', 'captive'] as const).map((c) => (g.nombres?.[c]?.length ? <p data-prey-ctx={c}><b>{c === 'wild' ? ui.feedWild : ui.feedCaptive}:</b> {g.nombres![c]!.map((n: any) => n[p.locale] ?? n.es).join(', ')}</p> : null))}
-                </div>
-              )}
-            </figure>
-          ))}
+          {grupos.map((g) => {
+            const foto = FOTO_PRESA[String(g.key)];
+            return (
+              <figure class="at-tile" data-prey-group={g.key} data-prey-foto={foto ? '1' : undefined}>
+                {foto && <img src={foto.archivo} width={foto.ancho} height={foto.alto} alt="" loading="lazy" decoding="async" />}
+                <figcaption>{nombreGrupo(g)}{g.contexts?.length === 1 && g.contexts[0] === 'captive' ? ` (${ui.feedCaptive.toLowerCase()})` : ''}</figcaption>
+                {nombresDe(g) && (
+                  <div class="at-pn" data-prey-names>
+                    {(['wild', 'captive'] as const).map((c) => (g.nombres?.[c]?.length ? <p data-prey-ctx={c}><b>{c === 'wild' ? ui.feedWild : ui.feedCaptive}:</b> {g.nombres![c]!.map((n: any) => n[p.locale] ?? n.es).join(', ')}</p> : null))}
+                  </div>
+                )}
+                {foto && creditoFoto(foto)}
+              </figure>
+            );
+          })}
         </div>
-      </>
+        {grupos.some((g) => FOTO_PRESA[String(g.key)]) && <p class="at-note" data-prey-note>{ui.preyExamples}</p>}
+        {deMedio && <p class="at-note" data-prey-source>{ui.preySource}: {medio!.presas!.fuente}</p>}
+        </section>
+        {ambDerecha && ambientes}
+        </div>
+      </div>
     );
   };
 
@@ -323,7 +388,7 @@ export function DetailDrawer(p: Props) {
   };
 
   // the Clips tab exists only for a species with clips in the snapshot; a species without any falls back to the Resumen
-  const tabs: [Tab, keyof UiText][] = p.clips.length ? [...TABS.slice(0, 3), TAB_CLIPS, TABS[3]] : TABS;
+  const tabs: [Tab, keyof UiText][] = p.clips.length ? [...TABS.slice(0, 3), TAB_CLIPS, ...TABS.slice(3)] : TABS;
   const tabAct: Tab = tabs.some(([k]) => k === p.tab) ? p.tab : 'resumen';
   const clipsTab = () => (
     <>
@@ -337,7 +402,50 @@ export function DetailDrawer(p: Props) {
       </div>
     </>
   );
-  const cuerpo = { resumen, alimentacion, medidas, clips: clipsTab, fuentes: fuentesTab }[tabAct]();
+  // -- the species on Instagram and YouTube: its own pieces first, then the ones it appears in; a Short plays here only after a press (youtube-nocookie)
+  const redesTab = () => {
+    const mias = PIEZAS.filter((x) => x.especies.includes(it.slug));
+    const fecha = (d: string) => new Intl.DateTimeFormat(FECHA_LOC[p.locale], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+    const atlas = REEL_ATLAS[p.locale];
+    const video = (id: string, poster: string, titulo: string, sub: string | null, ig?: string, enEs = true) => (
+      <figure class="at-short" data-short={id}>
+        {suena === id
+          ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`} title={titulo} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen data-short-reproduciendo />
+          : <button type="button" class="at-short-play" aria-label={`${ui.socialPlay}: ${titulo}`} onClick={() => setSuena(id)}><img src={poster} width={360} height={640} alt="" loading="lazy" decoding="async" /><span class="at-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span></button>}
+        <figcaption><b>{titulo}</b>{enEs && p.locale !== 'es' ? ` (${ui.socialLangEs})` : ''}{sub && <small>{sub}</small>}
+          <span class="at-short-links"><a href={`https://www.youtube.com/shorts/${id}`} {...fuera}>{ui.socialYtName}</a>{ig && <a href={ig} {...fuera}>{ui.socialIgName}</a>}</span>
+        </figcaption>
+      </figure>
+    );
+    const enlace = (x: Pieza) => (
+      <li data-pieza={x.id}><a href={x.instagram ?? `https://www.youtube.com/shorts/${x.youtube}`} {...fuera}>{x.titulo ?? (x.tipo === 'carrusel' ? ui.socialCarousel : ui.socialReel)}</a>{x.titulo && p.locale !== 'es' ? ` (${ui.socialLangEs})` : ''}
+        <small>{x.titulo ? [x.instagram && ui.socialReel, x.youtube && ui.socialShort].filter(Boolean).join(', ') + ' · ' : ''}{fecha(x.fecha)}</small>
+        {x.titulo && x.youtube && x.instagram && <span class="at-short-links"><a href={`https://www.youtube.com/shorts/${x.youtube}`} {...fuera}>{ui.socialYtName}</a><a href={x.instagram} {...fuera}>{ui.socialIgName}</a></span>}</li>
+    );
+    const propias = mias.filter((x) => x.propia), otras = mias.filter((x) => !x.propia);
+    const conVideo = (xs: Pieza[]) => xs.filter((x) => x.youtube && x.poster && !x.soloEnlace), sinVideo = (xs: Pieza[]) => xs.filter((x) => !(x.youtube && x.poster && !x.soloEnlace));
+    return (
+      <div class="at-redes-tab">
+        {propias.length > 0 && (
+          <section data-redes="propias">
+            <h4>{ui.socialOwn}</h4>
+            {conVideo(propias).length > 0 && <div class="at-redes">{conVideo(propias).map((x) => video(x.youtube!, x.poster!, x.titulo!, `${ui.socialShort} · ${fecha(x.fecha)}`, x.instagram))}</div>}
+            {sinVideo(propias).length > 0 && <ul class="at-piezas">{sinVideo(propias).map(enlace)}</ul>}
+          </section>
+        )}
+        <section data-redes="otras">
+          <h4>{propias.length ? ui.socialAlso : ui.tabSocial}</h4>
+          <div class="at-redes">
+            {conVideo(otras).map((x) => video(x.youtube!, x.poster!, x.titulo!, fecha(x.fecha), x.instagram))}
+            {video(atlas.youtube, posterReelAtlas(p.locale), ui.socialAtlas, null, atlas.instagram, false)}
+          </div>
+          {sinVideo(otras).length > 0 && <ul class="at-piezas">{sinVideo(otras).map(enlace)}</ul>}
+        </section>
+        <p class="at-note" data-redes-ia>{ui.socialAi}</p>
+      </div>
+    );
+  };
+  const cuerpo = { resumen, alimentacion, medidas, clips: clipsTab, redes: redesTab, fuentes: fuentesTab }[tabAct]();
   const alTecla = (e: KeyboardEvent, i: number) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (!d) return;
@@ -379,4 +487,3 @@ export function DetailDrawer(p: Props) {
   );
 }
 
-// prey-group illustrations (Z-Image-Turbo, text prompt only, approved one by one by the founder), by the GBIF key of the group; a group with no kept image has none and its slot is hidden

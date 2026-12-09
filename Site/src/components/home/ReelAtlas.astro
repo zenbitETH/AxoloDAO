@@ -4,18 +4,13 @@
 // The site carries no platform AI label, so the AI notice is printed under the player, and the footage and sources sit behind a disclosure.
 import { type Locale, t } from '@/i18n/strings';
 import NuevaPestana from '@components/NuevaPestana.astro';
+import { REEL_ATLAS, posterReelAtlas } from '@/lib/reelAtlas';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 
-// the published posts of the reel, one per language (comms registro-2026-11: es 9-nov, en 13 and 16-nov, pt 26-nov and 7-dic)
-const REEL = {
-  es: { youtube: 'H5dLlyO4WSA', instagram: 'https://www.instagram.com/reel/DfiPGZXNpFU/' },
-  en: { youtube: '5HSv_biDRgw', instagram: 'https://www.instagram.com/reel/DfsOjlPtR_k/' },
-  pt: { youtube: 'cHoH-27tFZE', instagram: 'https://www.instagram.com/reel/DgOA1R3tGwF/' },
-} as const;
-const reel = REEL[locale];
-const poster = `/videos/atlas/reel-atlas-${locale}.jpg`;
+const reel = REEL_ATLAS[locale];
+const poster = posterReelAtlas(locale);
 ---
 
 <div class="reel-atlas mt-16 grid items-start gap-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:mt-20" data-home-reel>

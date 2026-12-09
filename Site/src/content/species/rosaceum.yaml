@@ -24,7 +24,8 @@ description: |-
 habitat: Habita en arroyos de poca profundidad y baja corriente que corren bosques de pino, encino y pastizales. Los individuos metamórficos viven bajo troncos, rocas o refugios que mantengan mucha humedad en los alrededores de los arroyos (Anderson y Web, 1978).
 distribution: Esta especie es endémica para México y se distribuye únicamente en la Sierra Madre Occidental. Habita en arroyos pequeños en los estados de Chihuahua, Durango, Jalisco, Nayarit, Sinaloa, Sonora y Zacatecas (Lemos-Espinal et al., 2015; IUCN, 2015) entre los 1,000 y 3,110 msnm (Carbajal-Márquez et al., 2015).
 threats: Las principales amenazas de esta especie es la pérdida del hábitat y la contaminación de los arroyos (Carbajal-Márquez et al., 2015, Lemos-Espinal, 2003).
-feeding: No existen datos específicos sobre su alimentación, pero se puede asumir que se alimentan de invertebrados terrestres y acuáticos pequeños.
+feeding: |-
+  En su hábitat natural: no hay datos publicados de su dieta; el PACE de SEMARNAT (2018) supone que come invertebrados pequeños, terrestres y acuáticos.
 reproduction: Se ha registrado huevos en los meses de julio en arroyos con poca corriente o pozas, Los huevos son adheridos a sustratos como troncos, vegetación acuática o bajo rocas a una profundidad de hasta 10 cm de la superficie. Los cúmulos de huevos pueden medir hasta 15 mm mientras que los huevos miden en promedio 2.6 mm; el periodo de incubación podría ser de entre 20 y 25 días con una temperatura ambiental de 11 a $15^{\circ}C$.
 references:
   - Anderson, J. D. 1961. The Life History and Systematics of Ambystoma rosaceum. Copeia, 1961(4), 371-377.

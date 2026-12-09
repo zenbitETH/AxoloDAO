@@ -158,7 +158,7 @@ const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((u, v) => v - u); re
   { const es = await estados(p); ok(Object.values(es).some((s) => s.vistaLinea) && !Object.values(es).some((s) => s.vista), 'a species with a lake (andersoni) shows its states as an outline, not a fill'); }
   ok(await p.$eval('[data-cell="lifeform"] .at-cv', (n) => n.textContent.trim()) === 'Neotenia obligada' && await p.$eval('[data-cell="endemism"] .at-cv', (n) => n.textContent.trim()) === 'Endémica de México', 'grid wording: «Neotenia obligada» and «Endémica de México»');
   // E3: four tabs; E4: grid; E3: AA on the active tab
-  ok((await p.$$eval('#at-detalle [role="tab"]', (n) => n.map((x) => x.id))).join() === 'tab-resumen,tab-alimentacion,tab-medidas,tab-fuentes', 'E3 four tabs: Resumen, Alimentación, Medidas, Fuentes');
+  ok((await p.$$eval('#at-detalle [role="tab"]', (n) => n.map((x) => x.id))).join() === 'tab-resumen,tab-alimentacion,tab-medidas,tab-redes,tab-fuentes', 'E3 five tabs: Resumen, Alimentación, Medidas, Redes, Fuentes');
   ok((await p.$$eval('.at-cell', (n) => n.length)) >= 6 && await p.$$eval('.at-cell', (n) => n.every((c) => !c.dataset.nodata)), 'E4 the grid shows only the tiles that have a value (none says «sin dato»); the status lives in its own block');
   ok(await p.$eval('[data-escala="cites"] .at-enombre', (n) => n.textContent.trim()) === 'No listada', 'E4 the CITES row of the status block reads «No listada» for a species CITES does not list');
   await p.hover('[data-cell="habitat"]'); await p.waitForSelector('[data-cell-detail="habitat"]');
@@ -434,11 +434,13 @@ for (const esq of ['dark', 'light']) {
       // a species with a national-status row (ESA, SARA, COSEWIC) has one more row in the status block: its panel may scroll (the founder wants the strips spaced, not squeezed), and says so
       const conNacional = tab === 'resumen' && await p.$('#at-detalle [data-escala="nacional"]') !== null;
       const deslizable = await p.$eval('.at-panel', (n) => ['auto', 'scroll'].includes(getComputedStyle(n).overflowY));
-      if (r.sh > r.ch + 1 && conNacional && deslizable) desplazan.push(`${slug}/${tab} ${r.sh}>${r.ch}`);
+      // Alimentación and Redes with photos or videos (the scene, habitats, prey photos, Shorts: added 8-dic at the founder's request) may scroll too, by a quarter of the panel at most
+      const conMedios = ['alimentacion', 'redes'].includes(tab) && await p.$('#at-detalle .at-escena, #at-detalle [data-ambientes], #at-detalle [data-prey-foto], #at-detalle [data-short]') !== null;
+      if (r.sh > r.ch + 1 && (conNacional || (conMedios && r.sh <= r.ch * 1.25)) && deslizable) desplazan.push(`${slug}/${tab} ${r.sh}>${r.ch}`);
       else if (r.sh > r.ch + 1) malos.push(`${slug}/${tab} ${r.sh}>${r.ch}${desplazada ? ` (page was scrolled ${desplazada} px)` : ''}`);
     }
   }
-  ok(malos.length === 0, `every tab of ten species fits the expanded view without scrolling at 1400×900, except the Resumen of a species with a national-status row, whose panel scrolls (${desplazan.join(', ') || 'none'})${malos.length ? ': ' + malos.join(', ') : ''}`);
+  ok(malos.length === 0, `every tab of ten species fits the expanded view without scrolling at 1400×900, except the Resumen of a species with a national-status row and an Alimentación or Redes with photos or videos (at most a quarter more), whose panel scrolls (${desplazan.join(', ') || 'none'})${malos.length ? ': ' + malos.join(', ') : ''}`);
   await ctx.close();
 }
 // Medidas: the species on screen sits between the smallest (mabeei) and the largest (mavortium), at one scale, in its own colour; the outline is ours and says so

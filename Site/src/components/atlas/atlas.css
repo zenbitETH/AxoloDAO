@@ -440,8 +440,8 @@ button.at-pcountry i { width: 6px; height: 6px; border-right: 1.6px solid curren
 .at-right[data-expanded="1"] .at-hero { height: clamp(130px, 22dvh, 210px); }
 .at-right[data-expanded="1"] .at-cell { min-height: clamp(70px, 10dvh, 92px); }
 .at-right[data-expanded="1"] .at-panel[data-tab="medidas"] .at-sil svg { max-height: clamp(150px, 27dvh, 250px); }
-.at-tabrow .at-tab { padding-left: 10px; padding-right: 10px; } .at-tabrow .at-tabs { gap: 4px; } .at-tabrow { gap: 14px; } .at-tabclose { margin-right: 8px; }
-@media (max-width: 720px), (max-width: 1100px) and (orientation: portrait) { .at-tabrow .at-tab { padding-left: 8px; padding-right: 8px; } }
+.at-tabrow .at-tab { padding-left: 7px; padding-right: 7px; font-size: 11.5px; } .at-tabrow .at-tabs { gap: 3px; } .at-tabrow { gap: 14px; } .at-tabclose { margin-right: 8px; }
+@media (max-width: 720px), (max-width: 1100px) and (orientation: portrait) { .at-tabrow .at-tab { padding-left: 6px; padding-right: 6px; } }
 /* facility markers in the legend and in the filter chips: the marker itself, drawn by Pictograma */
 .at-pict { flex: none; display: inline-block; vertical-align: middle; }
 .at-row .at-pict { margin-right: 8px; }
@@ -711,3 +711,53 @@ span.at-efte { text-decoration: dotted underline; cursor: help; }
   .at-ui[data-sheet-snap="full"] .maplibregl-ctrl-top-right, .at-ui[data-sheet-snap="full"] .at-openpanel { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .at-ui .maplibregl-ctrl-top-right { transition: none; } }
+
+/* Alimentación: the species in its habitat (a reel scene), the habitats of its carousel and an example photo per prey group (8-dic-2026) */
+.at-escena { margin: 0 0 14px; }
+.at-escena-img { position: relative; }
+.at-escena-img img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; background: rgba(244,232,200,.08); }
+.at-escena figcaption { margin-top: 6px; font-size: 11px; line-height: 1.45; color: var(--ink2); }
+.at-escena figcaption a, .at-credito-foto a, .at-piezas a, .at-short-links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.at-ambientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.at-ambientes figure { margin: 0; }
+.at-ambientes img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; display: block; background: rgba(244,232,200,.08); }
+.at-ambientes figcaption { margin-top: 4px; font-size: 11.5px; font-weight: 600; }
+.at-credito-foto { display: block; margin-top: 2px; color: var(--ink2); font-weight: 400; font-size: 10.5px; line-height: 1.35; }
+.at-tile img { height: auto; }
+
+/* En redes: a Short is its cover until pressed; then the player takes the same box */
+.at-redes { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; margin-bottom: 6px; }
+.at-short { margin: 0; min-width: 0; }
+.at-short-play, .at-short iframe { width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; display: block; background: #000; }
+.at-short-play { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+.at-short-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.at-short-play:hover img { transform: scale(1.03); }
+.at-short-play:focus-visible { outline: 2px solid var(--sp); outline-offset: 2px; }
+.at-play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center; background: var(--sp); color: var(--sp-ink); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.at-play svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
+.at-short figcaption { margin-top: 6px; font-size: 11.5px; line-height: 1.35; }
+.at-short figcaption b { font-weight: 600; }
+.at-short figcaption small, .at-piezas small { display: block; margin-top: 2px; color: var(--ink2); font-size: 10.5px; }
+.at-short-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 11px; color: var(--ink2); }
+.at-piezas { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 10px; font-size: 12px; }
+.at-piezas li { padding: 8px 10px; border-radius: 12px; background: rgba(244,232,200,.05); border: 1px solid rgba(244,232,200,.12); }
+.at-right[data-expanded="1"] .at-redes { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+/* Alimentación in one column on the sheet (scene, diet, habitats, prey); in the expanded view, the pictures on the left and the words and prey on the right */
+.at-ali { display: flex; flex-direction: column; }
+.at-ali-col { display: contents; }
+.at-ali .at-escena { order: 1; } .at-ali .at-ali-dieta { order: 2; } .at-ali .at-ali-amb { order: 3; } .at-ali .at-ali-presas { order: 4; }
+.at-right[data-expanded="1"] .at-ali[data-ali-medios="1"] { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 28px; align-items: start; }
+.at-right[data-expanded="1"] .at-ali[data-ali-medios="1"] .at-ali-col { display: block; }
+.at-right[data-expanded="1"] .at-ali[data-ali-medios="1"] .at-ali-medios h4:first-child, .at-right[data-expanded="1"] .at-ali-dieta .at-diets h4 { margin-top: 0; }
+.at-right[data-expanded="1"] .at-ali-amb .at-ambientes { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.at-right[data-expanded="1"] .at-ali .at-prey { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+
+/* Redes in the expanded view: the species' own pieces and the ones it appears in, side by side, Shorts at a fixed width */
+.at-right[data-expanded="1"] .at-redes-tab { display: flex; flex-wrap: wrap; gap: 0 34px; align-items: flex-start; }
+.at-right[data-expanded="1"] .at-redes-tab > section[data-redes="propias"] { flex: 0 1 360px; }
+.at-right[data-expanded="1"] .at-redes-tab > section[data-redes="otras"] { flex: 1 1 520px; }
+.at-right[data-expanded="1"] .at-redes-tab > .at-note { flex-basis: 100%; }
+.at-right[data-expanded="1"] .at-redes { grid-template-columns: repeat(auto-fill, 128px); }
+.at-right[data-expanded="1"] .at-piezas { display: flex; flex-wrap: wrap; gap: 8px; }
+.at-right[data-expanded="1"] .at-piezas li { flex: 1 1 200px; }
