@@ -1,12 +1,28 @@
 ---
-import Modal from '@components/Modal.astro';
 import { type Locale, t } from '@/i18n/strings';
 import NuevaPestana from '@components/NuevaPestana.astro';
+import { REPO_URL, enlacesPrincipales } from '@/lib/navPrincipal';
+
+// StartupChain's card goes straight to its site, like the other four; until 8-dic it opened a popup whose opener had left with the nodes section on 12-oct,
+// so the card did nothing
+const STARTUPCHAIN_URL = 'https://www.startupchain.io/';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 
-const conceptsHref = t(locale, 'concepts.path');
+// five paths: the three that act (Xovi, its data, the code) on one row of three, the two that teach or spin off (concepts, StartupChain) on a row of two;
+// Xovi's two addresses come from the header's list, so a change there reaches this section too;
+// each path wears a logo (the founder's picks, 8-dic): Xovi on Xovi, AxoloDAO on its data, Zenbit on the code it writes (its one-colour mark, copied from
+// Zenbit-Site public/brand/zenbit-mark-white.svg), the hero's DNA helix on the concepts, tilted to fill the square, and StartupChain's own mark (copied from
+// Zenbit-Site public/logos/startupchain.svg) on its card; a one-colour mark is drawn as a mask in the card's teal, so it shows in the light theme too
+const xovi = enlacesPrincipales(locale).find((l) => l.clave === 'xovi')!;
+const datos = enlacesPrincipales(locale).find((l) => l.clave === 'datos')!;
+const caminos: { id: string; href: string; logo: string; mascara?: boolean; adn?: boolean; externo: boolean }[] = [
+  { id: 'xovi', href: xovi.href, logo: '/logos/xovi.svg', externo: true },
+  { id: 'datos', href: datos.href, logo: '/logos/axolodaoicon.svg', mascara: true, externo: true },
+  { id: 'code', href: REPO_URL, logo: '/logos/zenbit-mark.svg', mascara: true, externo: true },
+  { id: 'concepts', href: t(locale, 'concepts.path'), logo: '/logos/dnaInfinity.svg', mascara: true, adn: true, externo: false },
+];
 ---
 
 <section id="participate" class="scroll-mt-20 py-24">
@@ -16,36 +32,63 @@ const conceptsHref = t(locale, 'concepts.path');
       <p class="mt-3 text-white/70">{t(locale, 'participate.subtitle')}</p>
     </header>
 
-    <div class="grid gap-6 md:grid-cols-2">
-      <a id="participate-concepts" href={conceptsHref} class="glass glass-hover group rounded-3xl p-8 text-left">
-        <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal/15 text-2xl text-teal">◇</div>
-        <h3 class="font-display text-2xl">{t(locale, 'participate.concepts.title')}</h3>
-        <p class="mt-2 text-sm text-white/75">{t(locale, 'participate.concepts.desc')}</p>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal">
-          {t(locale, 'participate.concepts.cta')}
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-        </span>
-      </a>
+    <div class="caminos grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+      {caminos.map((c) => (
+        <a
+          id={`participate-${c.id}`}
+          href={c.href}
+          class="camino glass glass-hover group flex flex-col rounded-3xl p-8 text-left"
+          data-camino={c.id}
+          target={c.externo ? '_blank' : undefined}
+          rel={c.externo ? 'noopener noreferrer' : undefined}
+        >
+          <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal/15 text-teal" aria-hidden="true" data-logo={c.logo}>
+            {c.mascara ? <span class:list={['logo-mascara', c.adn ? 'logo-adn h-12 w-12' : 'h-10 w-10']} style={`--logo: url(${c.logo})`} /> : <img src={c.logo} alt="" width="36" height="36" class="h-9 w-9 object-contain" loading="lazy" decoding="async" />}
+          </span>
+          <h3 class="font-display text-2xl">{t(locale, `participate.${c.id}.title`)}</h3>
+          <p class="mt-2 text-sm text-white/75">{t(locale, `participate.${c.id}.desc`)}</p>
+          <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-teal">
+            {t(locale, `participate.${c.id}.cta`)}
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            {c.externo && <NuevaPestana locale={locale} />}
+          </span>
+        </a>
+      ))}
 
-      <button type="button" data-modal="modal-startupchain" class="glass glass-hover rounded-3xl p-8 text-left">
-        <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-ocre/15 text-2xl text-ocre">⬡</div>
+      <a
+        id="participate-org"
+        href={STARTUPCHAIN_URL}
+        class="camino glass glass-hover group flex flex-col rounded-3xl p-8 text-left"
+        data-camino="org"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-ocre/15" aria-hidden="true" data-logo="/logos/startupchain.svg">
+          <img src="/logos/startupchain.svg" alt="" width="36" height="36" class="h-9 w-9 object-contain" loading="lazy" decoding="async" />
+        </span>
         <h3 class="font-display text-2xl">{t(locale, 'participate.org.title')}</h3>
         <p class="mt-2 text-sm text-white/75">{t(locale, 'participate.org.desc')}</p>
-      </button>
+        <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-teal">
+          {t(locale, 'participate.org.cta')}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          <NuevaPestana locale={locale} />
+        </span>
+      </a>
     </div>
   </div>
 
-  <Modal id="modal-startupchain" locale={locale}>
-    <div class="pt-8">
-      <h3 class="font-display text-3xl">{t(locale, 'participate.org.title')}</h3>
-      <p class="mt-4 text-white/85">
-        {locale === 'es' && 'StartupChain es una plataforma para crear organizaciones onchain con identidad ENS, tesorería Safe y atestaciones EAS desde el primer día. Es el camino que recomendamos para arrancar tu propia microDAO.'}
-        {locale === 'en' && 'StartupChain is a platform to spin up onchain organizations with ENS identity, a Safe treasury and EAS attestations from day one. It is the path we recommend to bootstrap your own microDAO.'}
-        {locale === 'pt' && 'A StartupChain é uma plataforma para criar organizações onchain com identidade ENS, tesouraria Safe e atestações EAS desde o primeiro dia. É o caminho que recomendamos para iniciar sua própria microDAO.'}
-      </p>
-      <div class="mt-8">
-        <a href="https://startupchain.io" target="_blank" rel="noopener noreferrer" class="btn-primary">startupchain.io<NuevaPestana locale={locale} /></a>
-      </div>
-    </div>
-  </Modal>
 </section>
+
+<style>
+  .logo-mascara { display: block; background-color: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+  /* the helix is three times as wide as it is tall: tilted, it spans the tile's diagonal instead of a thin band across it */
+  .logo-adn { transform: rotate(-40deg); }
+  /* md: two per row, the fifth across the whole row; lg: the three that act on a row of three, the two that teach or spin off on a row of two */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .caminos > .camino:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .caminos > .camino { grid-column: span 2; }
+    .caminos > .camino:nth-child(n + 4) { grid-column: span 3; }
+  }
+</style>

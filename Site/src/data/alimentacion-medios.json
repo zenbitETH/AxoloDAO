@@ -1,0 +1,569 @@
+{
+ "_doc": "Imágenes de la pestaña Alimentación que vienen de los reels y carruseles publicados. escena: la especie en su ambiente (las variantes de IA del reel del centro cuyo color es el de la ilustración que sirve hoy el sitio, y la composición del carrusel del ajolote de arroyo de montaña, rehecha sobre su ilustración recoloreada); ambientes: las fotos de ambientes de los carruseles E1 a E4, con su crédito; presas: grupos de presa para especies sin `prey` en fichas.json (dato: lo que publica la fuente; supuesto: ejemplos de «invertebrados pequeños» del PACE, como en el carrusel de velasci). Generado el 8-dic-2026 desde los registros de esas piezas; no se edita a mano.",
+ "especies": {
+  "mexicanum": {
+   "escena": {
+    "archivo": "/atlas/escenas/mexicanum.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "1153e68ffc37230722f8c2e355e73e5ea4b6a1867df19ee6ac4e27e8cb29a89c",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "8cda2d64e7970596595b7ade590357b25c62c5ff4b9b1c56cbec62569603cfb5",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   },
+   "ambientes": [
+    {
+     "archivo": "/atlas/ambientes/mexicanum-1.jpg",
+     "ancho": 960,
+     "alto": 720,
+     "origen_sha256": "179af2c800916e41831ae81749b27232e042b1af7c4a947fa0130447ade3691d",
+     "que": {
+      "es": "Canal de Xochimilco, Ciudad de México",
+      "en": "A Xochimilco canal, Mexico City",
+      "pt": "Canal de Xochimilco, Cidade do México"
+     },
+     "autor": "Hernán García Crespo",
+     "licencia": "CC BY 2.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Lake_Xochimilco_in_Southern_Mexico.jpg"
+    }
+   ]
+  },
+  "velasci": {
+   "escena": {
+    "archivo": "/atlas/escenas/velasci.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "310556faa2e3b9fc98f4aaa3cd4350ef8aa9c508aae1446af5586120b775a45c",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "195062121681b678fa986ff0010a5bc0d0f6a3ffc760268c5869bba1c37462fa",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   },
+   "ambientes": [
+    {
+     "archivo": "/atlas/ambientes/velasci-1.jpg",
+     "ancho": 960,
+     "alto": 720,
+     "origen_sha256": "f5df393c4c8a231bc4ef78ecca2fb283791d5af4f9c31ce55477faf890f0f27c",
+     "que": {
+      "es": "Bosque de pino: Pinal de Amoles, Querétaro",
+      "en": "Pine forest: Pinal de Amoles, Querétaro",
+      "pt": "Floresta de pinheiro: Pinal de Amoles, Querétaro"
+     },
+     "autor": "Jean Jacques Godon",
+     "licencia": "CC BY 4.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "pagina": "https://www.inaturalist.org/observations/191583854"
+    },
+    {
+     "archivo": "/atlas/ambientes/velasci-2.jpg",
+     "ancho": 758,
+     "alto": 768,
+     "origen_sha256": "169e437b31c1a52403229477776be98b62cb26903b4e7ace7d9d24cbd490e91f",
+     "que": {
+      "es": "Encino entre la niebla: Pinal de Amoles, Querétaro",
+      "en": "Oak in the mist: Pinal de Amoles, Querétaro",
+      "pt": "Carvalho na neblina: Pinal de Amoles, Querétaro"
+     },
+     "autor": "Adam Kranz",
+     "licencia": "CC0",
+     "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "pagina": "https://www.inaturalist.org/observations/255105121"
+    },
+    {
+     "archivo": "/atlas/ambientes/velasci-3.jpg",
+     "ancho": 960,
+     "alto": 539,
+     "origen_sha256": "4dbc8b24310efaca88ca4bb7983d3d0d96af4ea3f1d6e5b1e67c82e8c3961b9d",
+     "que": {
+      "es": "Sierra Gorda, Querétaro",
+      "en": "Sierra Gorda, Querétaro",
+      "pt": "Sierra Gorda, Querétaro"
+     },
+     "autor": "Oescalona",
+     "licencia": "CC BY 4.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Sierra_Gorda2.jpg"
+    }
+   ],
+   "ambientesNota": {
+    "es": "Fotos de ambientes, como ejemplo; no son sitios de la especie.",
+    "en": "Example photos of its habitats, not of the species’ own sites.",
+    "pt": "Fotos de ambientes, como exemplo; não são locais da espécie."
+   },
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "leorae": {
+   "escena": {
+    "archivo": "/atlas/escenas/leorae.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "a433ba9cd655846d1c8eb697430847041e1b23af7ab0e23d76bbb527a39dd863",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "faf76ac44485f4b71c882b4d5219c1004ef7a32dd14684e5a7e3754cb441cd41",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   }
+  },
+  "taylori": {
+   "escena": {
+    "archivo": "/atlas/escenas/taylori.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "9b8733edc9a54dcb7cdf351e119e6c595069c8f900f103c34e926ae7f592d754",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "1997e3a7e02a6de8266098ec0fb136259f4dbbb1fc2922305eebf54a00f23c67",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   },
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "bombypellum": {
+   "escena": {
+    "archivo": "/atlas/escenas/bombypellum.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "e054f05b2fe2305dff4fdb177b75e34baeb715dd511cc993ca09f1b0e73b4c72",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "f3dc8462e5c22984f9ec3f49cd3697b4c37d2a11b1b5c5a17a799fccb498292c",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   },
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "dumerilii": {
+   "escena": {
+    "archivo": "/atlas/escenas/dumerilii.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "05bb1d3437d48df222e2300ef8ce40ef1890fa749ab5de20109ac26420c5ab0b",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "bb45aefce5f191c8d05c3ccd8849ea0f8fd51eedb0b92e927fecacc7bb9faba7",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   }
+  },
+  "ordinarium": {
+   "escena": {
+    "archivo": "/atlas/escenas/ordinarium.jpg",
+    "ancho": 1200,
+    "alto": 686,
+    "origen_sha256": "e1215d9158452b4d2f49aa27b5843ccc69466c9617a77c7feed5495e3829da6d",
+    "tipo": "ia",
+    "modelo": "Qwen/Qwen-Image-Edit-2511",
+    "base_sha256": "0288f0c20410ae97bd0104199c8c720b5776d8fa68efa0d05f3d0db807c21e7f",
+    "aviso": {
+     "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
+     "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
+     "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
+    }
+   }
+  },
+  "altamirani": {
+   "escena": {
+    "archivo": "/atlas/escenas/altamirani.jpg",
+    "ancho": 1200,
+    "alto": 716,
+    "origen_sha256": "464b02189d9b43621324d16e1f7f7b055c5c8169a7956c390fa2673400470b67",
+    "tipo": "composicion",
+    "base_sha256": "11efed9159f0d8626458bd66385f0ae01a130350b2f2af75a1b52dfb87c3f695",
+    "aviso": {
+     "es": "Imagen compuesta: la ilustración del atlas, generada con IA, con fotos reales de sus presas (ostrácodos, un caracol y ninfas de efímera), como en el carrusel del ajolote de arroyo de montaña. Las presas no están a escala: un ostrácodo mide cerca de 1 mm.",
+     "en": "Composite image: the atlas illustration, AI-generated, with real photos of its prey (ostracods, a snail and mayfly nymphs), as in the mountain stream salamander carousel. The prey are not to scale: an ostracod is about 1 mm long.",
+     "pt": "Imagem composta: a ilustração do atlas, gerada com IA, com fotos reais das suas presas (ostrácodes, um caracol e ninfas de efémera), como no carrossel do axolote de riacho de montanha. As presas não estão em escala: um ostrácode mede cerca de 1 mm."
+    },
+    "fotos": [
+     {
+      "que": {
+       "es": "ostrácodo",
+       "en": "ostracod",
+       "pt": "ostrácode"
+      },
+      "autor": "Janek Lass",
+      "licencia": "CC BY 4.0",
+      "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Magevee_karpv%C3%A4hiline_(Ostracoda).jpg"
+     },
+     {
+      "que": {
+       "es": "caracol",
+       "en": "snail",
+       "pt": "caracol"
+      },
+      "autor": null,
+      "licencia": "Dominio público",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Water_snail_Rex_2.jpg"
+     },
+     {
+      "que": {
+       "es": "ninfas de efímera",
+       "en": "mayfly nymphs",
+       "pt": "ninfas de efémera"
+      },
+      "autor": "USFWS Mountain-Prairie",
+      "licencia": "Dominio público",
+      "licenciaUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Aquatic_invertebrates_(mayfly_nymph)_at_Seedskadee_National_Wildlife_Refuge_(47893570191).jpg"
+     }
+    ]
+   },
+   "ambientes": [
+    {
+     "archivo": "/atlas/ambientes/altamirani-1.jpg",
+     "ancho": 900,
+     "alto": 600,
+     "origen_sha256": "e96df2cd7cffce24c23af1b258ff511addfdf38681580f00ee82e44333e832ff",
+     "que": {
+      "es": "Arroyo de montaña: río Magdalena, Ciudad de México",
+      "en": "Mountain stream: Magdalena River, Mexico City",
+      "pt": "Riacho de montanha: rio Magdalena, Cidade do México"
+     },
+     "autor": "Esparta Palma",
+     "licencia": "CC BY 2.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Rio_Magdalena_(Los_Dinamos)_-_Flickr_-_Esparta.jpg"
+    },
+    {
+     "archivo": "/atlas/ambientes/altamirani-2.jpg",
+     "ancho": 675,
+     "alto": 900,
+     "origen_sha256": "ff940f97ba88f12d1d738dceda3681d79f3ad4d0b68980ce69aa04215f1cbc29",
+     "que": {
+      "es": "Bosque de oyamel: Tlalmanalco, Estado de México",
+      "en": "Sacred fir forest: Tlalmanalco, State of Mexico",
+      "pt": "Floresta de oyamel: Tlalmanalco, Estado do México"
+     },
+     "autor": "Rafael Saldaña",
+     "licencia": "CC BY 2.0",
+     "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Abies_religiosa,_Tlalmanalco_Municipality,_Mexico_1.jpg"
+    },
+    {
+     "archivo": "/atlas/ambientes/altamirani-3.jpg",
+     "ancho": 900,
+     "alto": 513,
+     "origen_sha256": "22380e25b6354cc5667d454e4a91d6ca70ffba12ec9c8879008f6d4cabbfc9ad",
+     "que": {
+      "es": "Pastizal de montaña: Ajusco, Ciudad de México",
+      "en": "Mountain grassland: Ajusco, Mexico City",
+      "pt": "Campo de montanha: Ajusco, Cidade do México"
+     },
+     "autor": "Pablo Garcia Saldaña",
+     "licencia": "CC0",
+     "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Field_by_a_misty_hill_(Unsplash).jpg"
+    }
+   ],
+   "ambientesNota": {
+    "es": "Fotos de ambientes, como ejemplo; no son sitios de la especie.",
+    "en": "Example photos of its habitats, not of the species’ own sites.",
+    "pt": "Fotos de ambientes, como exemplo; não são locais da espécie."
+   }
+  },
+  "rivulare": {
+   "ambientes": [
+    {
+     "archivo": "/atlas/ambientes/rivulare-1.jpg",
+     "ancho": 960,
+     "alto": 640,
+     "origen_sha256": "a21899d6eb28e6d118da77a93f92a468e1585044959625370216918051273bba",
+     "que": {
+      "es": "Laguna del Sol, Nevado de Toluca, Estado de México",
+      "en": "Laguna del Sol, Nevado de Toluca, State of Mexico",
+      "pt": "Laguna del Sol, Nevado de Toluca, Estado do México"
+     },
+     "autor": "Álvaro de la Paz Franco",
+     "licencia": "CC0",
+     "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "pagina": "https://commons.wikimedia.org/wiki/File:Laguna_del_Sol_-_Nevado_de_Toluca_14.jpg"
+    }
+   ],
+   "ambientesNota": {
+    "es": "Fotos de ambientes, como ejemplo; no son sitios de la especie.",
+    "en": "Example photos of its habitats, not of the species’ own sites.",
+    "pt": "Fotos de ambientes, como exemplo; não são locais da espécie."
+   },
+   "presas": {
+    "tipo": "dato",
+    "grupos": [
+     {
+      "key": 353,
+      "name": {
+       "es": "Ostrácodos",
+       "en": "Ostracods",
+       "pt": "Ostracodes"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      },
+      "nombres": {
+       "wild": [
+        {
+         "es": "larvas de escarabajo",
+         "en": "beetle larvae",
+         "pt": "larvas de besouro"
+        }
+       ]
+      }
+     }
+    ],
+    "fuente": "Lemos-Espinal, J. A., G. R. Smith, G. A. Woolrich-Piña y R. Montoya-Ayala. 2015. Diet of larval Ambystoma rivulare (Caudata: Ambystomatidae), a threatened salamander from the Volcán Nevado de Toluca, Mexico. Phyllomedusa 14(1): 33-41."
+   }
+  },
+  "amblycephalum": {
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "rosaceum": {
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "silvense": {
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  },
+  "andersoni": {
+   "presas": {
+    "tipo": "supuesto",
+    "grupos": [
+     {
+      "key": 281,
+      "name": {
+       "es": "Pulgas de agua y artemia",
+       "en": "Water fleas and brine shrimp",
+       "pt": "Pulgas-d'água e artêmias"
+      }
+     },
+     {
+      "key": 225,
+      "name": {
+       "es": "Caracoles y babosas",
+       "en": "Snails and slugs",
+       "pt": "Caracóis e lesmas"
+      }
+     },
+     {
+      "key": 216,
+      "name": {
+       "es": "Insectos",
+       "en": "Insects",
+       "pt": "Insetos"
+      }
+     }
+    ],
+    "fuente": "PACE Ambystoma, SEMARNAT, 2018"
+   }
+  }
+ }
+}

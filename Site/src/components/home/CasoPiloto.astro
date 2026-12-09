@@ -7,6 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Locale, t } from '@/i18n/strings';
+import NuevaPestana from '@components/NuevaPestana.astro';
 import { cifra } from '@/lib/inventarioHome';
 import anclas from '@/data/anclas-xolotlcalli.json';
 import { firmaVigente } from '@/lib/firmasRetiradas.mjs';
@@ -28,19 +29,17 @@ const fecha = (iso: string) => {
 };
 const decimal = (n: number, d: number) => new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
 
-// the treasury: every line of the Safe's movements, summed by asset and direction (the chain's own amounts; nothing valued)
+// the treasury: every line of the Safe's movements, summed by asset and direction (the chain's own amounts; nothing valued), and the Safe itself,
+// treasury.axolodao.eth on OP Mainnet, where its movements are (the home's only treasury block since the «Tesorería pública» section left, 8-dic)
+const SAFE_URL = 'https://optimistic.etherscan.io/address/0xbdf701408ad237faa2d5d3177ae257af35265dbb';
 const tesoreria = cadena?.filas?.find((f: { id: string }) => f.id === 'tesoreria') ?? null;
 const sumas = { ETH: { entrada: 0, salida: 0 }, estables: { entrada: 0, salida: 0 } };
-let enProtocolo: string | null = null;
 for (const d of tesoreria?.detalle ?? []) {
   if (d.sentido === 'entrada' || d.sentido === 'salida') {
     for (const [, n, u] of String(d.v).matchAll(/(\d[\d,]*(?:\.\d+)?) (ETH|USDT|USDC)\b/g)) {
       const k = u === 'ETH' ? 'ETH' : 'estables';
       sumas[k][d.sentido as 'entrada' | 'salida'] += Number(n.replace(/,/g, ''));
     }
-  } else if (/^Moonwell WETH · posición remanente/.test(d.k)) {
-    const m = /(\d[\d.]*) mWETH/.exec(String(d.v));
-    if (m) enProtocolo = `${decimal(Number(m[1]), 4)} mWETH`;
   }
 }
 const irc = ficha?.irc_v1 ?? null;
@@ -84,7 +83,7 @@ const sup = ficha?.supervivencia ?? null;
           <dl class="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
             <div><dt class="text-white/70">ETH</dt><dd class="monto">{t(locale, 'home.piloto.entradas')} {decimal(sumas['ETH'].entrada, 4)} · {t(locale, 'home.piloto.salidas')} {decimal(sumas['ETH'].salida, 4)}</dd></div>
             <div><dt class="text-white/70">{t(locale, 'home.piloto.estables')}</dt><dd class="monto">{t(locale, 'home.piloto.entradas')} {decimal(sumas.estables.entrada, 2)} · {t(locale, 'home.piloto.salidas')} {decimal(sumas.estables.salida, 2)}</dd></div>
-            {enProtocolo && <div><dt class="text-white/70">Moonwell</dt><dd class="monto">{t(locale, 'home.piloto.protocolo')}: {enProtocolo} ({t(locale, 'home.piloto.sinValuar')})</dd></div>}
+            <div><dt class="text-white/70">Safe</dt><dd><a href={SAFE_URL} target="_blank" rel="noopener noreferrer" class="enlace-safe" data-home-safe>{t(locale, 'home.piloto.safe')}<NuevaPestana locale={locale} /></a></dd></div>
           </dl>
           <p class="mt-3 text-xs text-white/70">{t(locale, 'home.piloto.tesoPie')}</p>
         </div>

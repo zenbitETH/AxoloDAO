@@ -69,9 +69,11 @@ const ENS_DE_PRUEBA = /^[a-z0-9-]+-de-prueba(?:\.[a-z0-9-]+)*\.eth$/i;
 const URL_CON_TELEFONO = /^https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:www\.)?whatsapp\.com)\//i;
 export const sinRutasDeUrl = (t) => t.replace(/https?:\/\/[^\s"'<>()\\]+/g, (u) => (URL_CON_TELEFONO.test(u) ? u : ' '));
 // The authorship of a confirmed clip is public (the wallet authorship ruling): only in the pilot's public clips file, only under the key
-// «autor», and only as a shortened wallet (0x1234…abcd). The image credits' authors are licence attribution: only in that file.
+// «autor», and only as a shortened wallet (0x1234…abcd). The image credits' authors are licence attribution: only in the credit files, which are
+// the atlas illustrations' (creditos-imagenes.json) and, since 8-dic with the founder's approval, the real photos of the Alimentación tab (prey
+// and habitats); there an author with initials («Casey H. Richart») is a credit, not a signed note.
 const ARCHIVO_CLIPS = /(?:^|[/\\])atlas[/\\]real[/\\]xolotlcalli-clips\.json$/;
-const ARCHIVO_CREDITOS = /(?:^|[/\\])creditos-imagenes\.json$/;
+const ARCHIVO_CREDITOS = /(?:^|[/\\])(?:creditos-imagenes|presas-fotos|alimentacion-medios)\.json$/;
 // The two cases where a researcher's or an author's name may be published (the IP review, with the founder's approval, 22-oct):
 //   1. inside a verbatim quotation of a published source that is followed by its citation with the page: on a page, a <blockquote
 //      data-cita-literal> followed by <cite data-cita-fuente>…p. N</cite>; in a content file, a field followed by its «<field>Cita» with the
@@ -293,6 +295,14 @@ export function nombresEditoriales(texto, huellas, permitidas) {
   return hallazgos;
 }
 
+/** En un archivo de créditos los autores son atribución de licencia, no firmas: sus valores salen antes de buscar notas firmadas. */
+export function sinAutoresDeCreditos(texto) {
+  let valor;
+  try { valor = JSON.parse(texto); } catch { return texto; }
+  const quita = (v) => (Array.isArray(v) ? v.map(quita) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'autor').map(([k, x]) => [k, quita(x)])) : v);
+  return JSON.stringify(quita(valor));
+}
+
 /** Las firmas al final de una nota en un JSON: una sola palabra con mayúscula tras el último punto o un guion que no es un animal. */
 export function firmasEnJson(texto) {
   let valor;
@@ -342,7 +352,7 @@ export function recorrer(raices, { minimo = 1, exigir = [], datos = () => false,
       if (datos(f) && extname(f).toLowerCase() === '.json' && /(?:^|[/\\])(?:(?:public|dist|src)[/\\]data[/\\])/.test(f)) {
         for (const p of relatosEnJson(texto)) problemas.push(`${f}: ${p}`);
         if (/(?:^|[/\\])(?:bajas-forense|seguimiento)\.json$/.test(f)) for (const p of [...rolesEnJson(texto), ...procedenciaEnJson(texto)]) problemas.push(`${f}: ${p}`);
-        const firmas = firmasEnJson(texto);
+        const firmas = firmasEnJson(ARCHIVO_CREDITOS.test(f) ? sinAutoresDeCreditos(texto) : texto);
         if (firmas.length) problemas.push(`${f}: ${firmas.length} nota(s) firmada(s) con un nombre propio al final (una sola palabra con mayúscula tras el último punto)`);
       }
     }
@@ -538,6 +548,15 @@ try {
     if (recorrer([limpia]).problemas.length) { console.error('✗ una carpeta con salud (sin datos personales) no pasa'); process.exit(2); }
     writeFileSync(join(limpia, 'b.json'), '{"notas":"cambio de agua con Dora"}');
     if (!recorrer([limpia], { personas: { huellas, permitidas: () => new Set(), zona: () => true } }).problemas.some((p) => p.includes('nombres de personal'))) { console.error('✗ un nombre de personal no se detecta por huella'); process.exit(2); }
+    // Los créditos de licencia (8-dic): el autor de una foto pasa bajo «autor» en los archivos de créditos, con iniciales; el mismo autor en otro
+    // archivo de datos, una nota firmada y una «nota» dentro de un archivo de créditos siguen en rojo.
+    const cr = join(t, 'creditos', 'src', 'data'); mkdirSync(cr, { recursive: true });
+    const credito = (nombre, contenido) => { writeFileSync(join(cr, nombre), JSON.stringify(contenido)); const r = recorrer([join(t, 'creditos')], { datos: () => true }).problemas; rmSync(join(cr, nombre)); return r; };
+    if (credito('presas-fotos.json', { 361: { autor: 'Casey H. Richart', licencia: 'CC BY 4.0' } }).length) { console.error('✗ un crédito de licencia con iniciales se marca'); process.exit(2); }
+    if (credito('alimentacion-medios.json', { especies: { x: { ambientes: [{ autor: 'Ana López', licencia: 'CC BY-SA 4.0' }] } } }).length) { console.error('✗ el autor de una foto de ambiente se marca'); process.exit(2); }
+    if (!credito('presas.json', { 361: { autor: 'Casey H. Richart' } }).some((p) => p.includes('un autor'))) { console.error('✗ un autor fuera de los archivos de créditos pasa'); process.exit(2); }
+    if (!credito('presas-fotos.json', { 361: { cambios: 'Recortada. Ana' } }).some((p) => p.includes('firmada'))) { console.error('✗ una nota firmada en un archivo de créditos pasa'); process.exit(2); }
+    if (!credito('presas-fotos.json', { 361: { nota: 'texto libre de la hoja' } }).some((p) => p.includes('una nota que'))) { console.error('✗ una nota en un archivo de créditos pasa'); process.exit(2); }
     // Los dos casos permitidos (revisión de IP, 22-oct): una cita literal seguida de su cita con página, y un autor dentro de una referencia.
     // Rojo: el mismo nombre fuera de la cita, una cita sin página, y un dato de contacto junto a un nombre citado.
     const conSuazo = new Set([...huellas, ficha('Suazo')]);
