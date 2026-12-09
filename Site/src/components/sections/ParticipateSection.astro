@@ -2,11 +2,21 @@
 import Modal from '@components/Modal.astro';
 import { type Locale, t } from '@/i18n/strings';
 import NuevaPestana from '@components/NuevaPestana.astro';
+import { REPO_URL, enlacesPrincipales } from '@/lib/navPrincipal';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 
-const conceptsHref = t(locale, 'concepts.path');
+// five paths: the three that act (Xovi, its data, the code) on one row of three, the two that teach or spin off (concepts, StartupChain) on a row of two;
+// Xovi's two addresses come from the header's list, so a change there reaches this section too
+const xovi = enlacesPrincipales(locale).find((l) => l.clave === 'xovi')!;
+const datos = enlacesPrincipales(locale).find((l) => l.clave === 'datos')!;
+const caminos = [
+  { id: 'xovi', href: xovi.href, icono: '◎', externo: true },
+  { id: 'datos', href: datos.href, icono: '▦', externo: true },
+  { id: 'code', href: REPO_URL, icono: '</>', externo: true },
+  { id: 'concepts', href: t(locale, 'concepts.path'), icono: '◇', externo: false },
+] as const;
 ---
 
 <section id="participate" class="scroll-mt-20 py-24">
@@ -16,21 +26,35 @@ const conceptsHref = t(locale, 'concepts.path');
       <p class="mt-3 text-white/70">{t(locale, 'participate.subtitle')}</p>
     </header>
 
-    <div class="grid gap-6 md:grid-cols-2">
-      <a id="participate-concepts" href={conceptsHref} class="glass glass-hover group rounded-3xl p-8 text-left">
-        <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal/15 text-2xl text-teal">◇</div>
-        <h3 class="font-display text-2xl">{t(locale, 'participate.concepts.title')}</h3>
-        <p class="mt-2 text-sm text-white/75">{t(locale, 'participate.concepts.desc')}</p>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal">
-          {t(locale, 'participate.concepts.cta')}
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-        </span>
-      </a>
+    <div class="caminos grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+      {caminos.map((c) => (
+        <a
+          id={`participate-${c.id}`}
+          href={c.href}
+          class="camino glass glass-hover group flex flex-col rounded-3xl p-8 text-left"
+          data-camino={c.id}
+          target={c.externo ? '_blank' : undefined}
+          rel={c.externo ? 'noopener noreferrer' : undefined}
+        >
+          <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-teal/15 text-2xl text-teal" aria-hidden="true">{c.icono}</span>
+          <h3 class="font-display text-2xl">{t(locale, `participate.${c.id}.title`)}</h3>
+          <p class="mt-2 text-sm text-white/75">{t(locale, `participate.${c.id}.desc`)}</p>
+          <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-teal">
+            {t(locale, `participate.${c.id}.cta`)}
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            {c.externo && <NuevaPestana locale={locale} />}
+          </span>
+        </a>
+      ))}
 
-      <button type="button" data-modal="modal-startupchain" class="glass glass-hover rounded-3xl p-8 text-left">
-        <div class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-ocre/15 text-2xl text-ocre">⬡</div>
+      <button type="button" data-modal="modal-startupchain" data-camino="org" class="camino glass glass-hover flex flex-col items-start justify-start rounded-3xl p-8 text-left">
+        <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-ocre/15 text-2xl text-ocre" aria-hidden="true">⬡</span>
         <h3 class="font-display text-2xl">{t(locale, 'participate.org.title')}</h3>
         <p class="mt-2 text-sm text-white/75">{t(locale, 'participate.org.desc')}</p>
+        <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-teal">
+          {t(locale, 'participate.org.cta')}
+          <span aria-hidden="true">→</span>
+        </span>
       </button>
     </div>
   </div>
@@ -49,3 +73,14 @@ const conceptsHref = t(locale, 'concepts.path');
     </div>
   </Modal>
 </section>
+
+<style>
+  /* md: two per row, the fifth across the whole row; lg: the three that act on a row of three, the two that teach or spin off on a row of two */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .caminos > .camino:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .caminos > .camino { grid-column: span 2; }
+    .caminos > .camino:nth-child(n + 4) { grid-column: span 3; }
+  }
+</style>
