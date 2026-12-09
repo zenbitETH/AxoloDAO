@@ -13,7 +13,7 @@ const DATOS = readdirSync(join(SITE, 'src/data/inventario')).filter((f) => f.end
 const CODIGO = [
   'src/lib/inventarioHome.ts', 'src/lib/cifrasHome.mjs', 'src/lib/heroEstado.ts', 'src/lib/estadoHero.mjs', 'src/lib/paridadAtlas.mjs',
   'src/lib/alcanceAtestacion.mjs', 'src/lib/atlasLectura.mjs', 'src/lib/taxones.ts', 'src/i18n/strings.ts',
-  'src/components/sections/ImpactSection.astro', 'src/components/sections/Hero.astro',
+  'src/components/home/ReelAtlas.astro', 'src/lib/serieEspecies.ts', 'src/components/sections/Hero.astro',
   'src/components/home/AtlasHome.astro', 'src/components/home/CasoPiloto.astro', 'src/components/home/DatosCadena.astro',
   'scripts/check-hero-estado.mjs', 'scripts/lib/inventario-publico.mjs',
 ];
