@@ -29,6 +29,8 @@ export default defineConfig({
     preact({ compat: false }),
     tailwind({ applyBaseStyles: false }),
     sitemap({
+      // the password preview of the omics notebook (src/pages/omicas.astro) is noindex and stays out of the sitemap
+      filter: (page) => !/^\/(en\/|pt\/)?omicas\/?$/.test(new URL(page).pathname),
       i18n: {
         defaultLocale: 'es',
         locales: { es: 'es-MX', en: 'en-US', pt: 'pt-BR' },

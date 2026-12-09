@@ -1,0 +1,129 @@
+---
+// axolodao.org/omicas: the gate of the password preview of the omics notebook. The notebook itself is not in this repo:
+// public/omicas/libreta.cifrada holds it encrypted (AES-256-GCM, key from the password with PBKDF2-SHA256, 600,000
+// rounds), written by the brain's cifrar-para-omicas.mjs after its embargo check. noindex here and in vercel.json, and
+// left out of the sitemap in astro.config.mjs. No layout: once the password is right the page is replaced by the notebook.
+// So the page writes its own share tags: a link to it in a chat shows public/og/omicas.jpg (drawn by scripts/og-omicas.mjs) and the line below,
+// which says what the page is and that it asks for a password; nothing of the notebook itself.
+const url = new URL('/omicas', Astro.site).href;
+const imagen = new URL('/og/omicas.jpg', Astro.site).href;
+const titulo = 'Libreta de ómicas · AxoloDAO';
+const descripcion = 'Vista previa con contraseña de la libreta de ómicas de AxoloDAO: de los átomos y el azar al análisis de datos en R.';
+const alt = 'Libreta de ómicas de AxoloDAO, vista previa con contraseña: el título junto a tres hélices de ADN en verde azulado, rosa y ocre.';
+---
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<script is:inline>
+  (function () {
+    try {
+      var mode = localStorage.getItem('axolodao-theme') || 'auto';
+      document.documentElement.dataset.theme = mode === 'auto'
+        ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        : mode;
+    } catch (_) {}
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Libreta de ómicas · vista previa · AxoloDAO</title>
+<meta name="description" content={descripcion}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AxoloDAO">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descripcion}>
+<meta property="og:image" content={imagen}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={alt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={descripcion}>
+<meta name="twitter:image" content={imagen}>
+<meta name="twitter:image:alt" content={alt}>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
+<style is:inline>
+  /* The gate of axolodao.org/omicas. The notebook is encrypted (AES-GCM, key from the password with PBKDF2-SHA256)
+     in libreta.cifrada and opens in this tab once the password is right; the password never leaves the browser. */
+  :root, [data-theme="dark"] { --bg: #071F29; --panel: #0d2c39; --borde: #24495a; --text: #F6EFE0; --suave: #b9cdd3; --teal: #7FE0E0; --boton: #7FE0E0; --boton-texto: #071F29; --error: #F9B9C4; }
+  [data-theme="light"] { --bg: #F6EFE0; --panel: #fffaf0; --borde: #d9ccb2; --text: #071F29; --suave: #3f5560; --teal: #004C4E; --boton: #004C4E; --boton-texto: #F6EFE0; --error: #8A1F35; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+  body { font: 400 17px/1.55 Montserrat, system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; }
+  main { width: 100%; max-width: 460px; }
+  .logo { display: block; width: 200px; height: 50px; color: var(--text); background: currentColor; -webkit-mask: url(/logos/AxoloDAO.svg) left center / contain no-repeat; mask: url(/logos/AxoloDAO.svg) left center / contain no-repeat; margin-bottom: 40px; }
+  .logo:focus-visible { outline: 3px solid var(--teal); outline-offset: 6px; border-radius: 4px; }
+  h1 { font: 700 40px/1.1 'Baloo 2', system-ui, sans-serif; margin: 0 0 12px; }
+  .intro { margin: 0 0 28px; color: var(--suave); }
+  form { background: var(--panel); border: 1px solid var(--borde); border-radius: 18px; padding: 24px; display: grid; gap: 12px; }
+  label { font-weight: 600; }
+  input { font: 500 18px/1.2 Montserrat, system-ui, sans-serif; letter-spacing: 0.04em; width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--borde); background: var(--bg); color: var(--text); }
+  input:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+  button { font: 600 17px/1 Montserrat, system-ui, sans-serif; padding: 16px 20px; border: 0; border-radius: 12px; background: var(--boton); color: var(--boton-texto); cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+  .estado { min-height: 1.55em; margin: 0; font-size: 15px; }
+  .estado.error { color: var(--error); font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" aria-label="AxoloDAO, ir al inicio"></a>
+  <h1>Libreta de ómicas</h1>
+  <p class="intro">Vista previa para quienes la revisan. Escribe la contraseña que te compartimos.</p>
+  <form id="abrir" autocomplete="off" novalidate>
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="estado">
+    <button type="submit">Abrir la libreta</button>
+    <p id="estado" class="estado" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script type="module" is:inline>
+  // libreta.cifrada = version (1 byte, 1) · salt (16) · iv (12) · AES-256-GCM of the gzip of the notebook's HTML.
+  // The key is PBKDF2-SHA256 of the password with spaces and hyphens taken out and in lower case, 600,000 rounds.
+  const VUELTAS = 600000;
+  const form = document.getElementById('abrir'), campo = document.getElementById('contrasena');
+  const boton = form.querySelector('button'), estado = document.getElementById('estado');
+  const avisa = (texto, error = false) => { estado.textContent = texto; estado.classList.toggle('error', error); };
+  let cifrada = null;
+  const baja = () => cifrada ??= fetch('/omicas/libreta.cifrada', { cache: 'no-cache' }).then((r) => {
+    if (!r.ok) throw new Error('descarga ' + r.status);
+    return r.arrayBuffer();
+  }).catch((e) => { cifrada = null; throw e; });
+  async function abre(contrasena) {
+    const datos = new Uint8Array(await baja());
+    if (datos[0] !== 1) throw new Error('formato');
+    const sal = datos.slice(1, 17), iv = datos.slice(17, 29), cuerpo = datos.slice(29);
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(contrasena), 'PBKDF2', false, ['deriveKey']);
+    const llave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: VUELTAS }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let gz;
+    try { gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, llave, cuerpo); }
+    catch { const e = new Error('contraseña'); e.contrasena = true; throw e; }
+    return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const contrasena = campo.value.replace(/[\s-]+/g, '').toLowerCase();
+    if (!contrasena) { avisa('Escribe la contraseña.', true); campo.focus(); return; }
+    boton.disabled = true; avisa('Abriendo la libreta…');
+    try {
+      const html = await abre(contrasena);
+      document.open(); document.write(html); document.close();
+    } catch (e) {
+      boton.disabled = false;
+      if (e.contrasena) { avisa('Esa contraseña no abre la libreta. Revisa que esté completa; los guiones y las mayúsculas no importan.', true); campo.select(); }
+      else { avisa('No se pudo descargar la libreta. Revisa tu conexión y vuelve a intentarlo.', true); }
+    }
+  });
+  baja().catch(() => {});
+</script>
+</body>
+</html>
