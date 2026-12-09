@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw public/logos/dnaInfinity.svg: a side view of B-DNA, about two turns, for the home hero.
+"""Draw public/logos/adn-helice.svg: a side view of B-DNA, about two turns, for the home hero.
 
 The geometry is the one the omics notebook's 3D qPCR scene uses, so the hero and the figure show the same molecule:
   - 3.33 Å rise per base pair and the phosphates 9.2 Å from the axis, measured on PDB 1BNA
@@ -104,6 +104,6 @@ svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho:.0f} {alto
 <path d="{tramos(w, delante)} {tramos(k, delante)}" fill="none" stroke="#000" stroke-width="{2 * TUBO * ESC:.0f}" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
-destino = Path(__file__).resolve().parent.parent / "public" / "logos" / "dnaInfinity.svg"
+destino = Path(__file__).resolve().parent.parent / "public" / "logos" / "adn-helice.svg"
 destino.write_text(svg, encoding="utf-8")
 print(f"{destino.name}: {ancho:.0f} x {alto:.0f}, aspect {alto / ancho:.3f}, {len(svg)} bytes")

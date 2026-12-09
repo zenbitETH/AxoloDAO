@@ -14,9 +14,9 @@ const DNA_STRANDS = [
   { top: '67%', left: '88%',  size: 150, rot: -22, dur: 24, delay: -3,  depth: 0.65, hue: 'ocre' },
 ] as const;
 
-// B-DNA, two turns, side view (dnaInfinity.svg, 786x254, drawn by scripts/generar-adn.py)
+// B-DNA, two turns, side view (adn-helice.svg, 786x254, drawn by scripts/generar-adn.py)
 const ADN_ASPECT = 0.323;
-const ADN_URL = '/logos/dnaInfinity.svg';
+const ADN_URL = '/logos/adn-helice.svg';
 
 const HUE_COLOR: Record<'teal' | 'rosa' | 'ocre', string> = {
   teal: '#009C9C',
