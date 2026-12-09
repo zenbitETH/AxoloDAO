@@ -10,7 +10,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "8cda2d64e7970596595b7ade590357b25c62c5ff4b9b1c56cbec62569603cfb5",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -43,7 +43,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "195062121681b678fa986ff0010a5bc0d0f6a3ffc760268c5869bba1c37462fa",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -141,7 +141,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "faf76ac44485f4b71c882b4d5219c1004ef7a32dd14684e5a7e3754cb441cd41",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -157,7 +157,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "1997e3a7e02a6de8266098ec0fb136259f4dbbb1fc2922305eebf54a00f23c67",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -203,7 +203,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "f3dc8462e5c22984f9ec3f49cd3697b4c37d2a11b1b5c5a17a799fccb498292c",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -249,7 +249,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "bb45aefce5f191c8d05c3ccd8849ea0f8fd51eedb0b92e927fecacc7bb9faba7",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -265,7 +265,7 @@
     "tipo": "ia",
     "modelo": "Qwen/Qwen-Image-Edit-2511",
     "base_sha256": "0288f0c20410ae97bd0104199c8c720b5776d8fa68efa0d05f3d0db807c21e7f",
-    "nota": {
+    "aviso": {
      "es": "Ilustración generada con IA a partir de la del atlas, para el reel «¿Dónde viven los ajolotes del centro de México?».",
      "en": "AI-generated illustration based on the atlas one, made for the reel “Where do the axolotls of central Mexico live?”.",
      "pt": "Ilustração gerada com IA a partir da do atlas, feita para o reel «Onde vivem os axolotes do centro do México?»."
@@ -280,10 +280,10 @@
     "origen_sha256": "464b02189d9b43621324d16e1f7f7b055c5c8169a7956c390fa2673400470b67",
     "tipo": "composicion",
     "base_sha256": "11efed9159f0d8626458bd66385f0ae01a130350b2f2af75a1b52dfb87c3f695",
-    "nota": {
-     "es": "Composición: la ilustración del atlas, generada con IA, con fotos reales de sus presas (ostrácodos, un caracol y ninfas de efímera), como en el carrusel del ajolote de arroyo de montaña. Las presas no están a escala: un ostrácodo mide cerca de 1 mm.",
-     "en": "Composite: the atlas illustration, AI-generated, with real photos of its prey (ostracods, a snail and mayfly nymphs), as in the mountain stream salamander carousel. The prey are not to scale: an ostracod is about 1 mm long.",
-     "pt": "Composição: a ilustração do atlas, gerada com IA, com fotos reais das suas presas (ostrácodes, um caracol e ninfas de efémera), como no carrossel do axolote de riacho de montanha. As presas não estão em escala: um ostrácode mede cerca de 1 mm."
+    "aviso": {
+     "es": "Imagen compuesta: la ilustración del atlas, generada con IA, con fotos reales de sus presas (ostrácodos, un caracol y ninfas de efímera), como en el carrusel del ajolote de arroyo de montaña. Las presas no están a escala: un ostrácodo mide cerca de 1 mm.",
+     "en": "Composite image: the atlas illustration, AI-generated, with real photos of its prey (ostracods, a snail and mayfly nymphs), as in the mountain stream salamander carousel. The prey are not to scale: an ostracod is about 1 mm long.",
+     "pt": "Imagem composta: a ilustração do atlas, gerada com IA, com fotos reais das suas presas (ostrácodes, um caracol e ninfas de efémera), como no carrossel do axolote de riacho de montanha. As presas não estão em escala: um ostrácode mede cerca de 1 mm."
     },
     "fotos": [
      {

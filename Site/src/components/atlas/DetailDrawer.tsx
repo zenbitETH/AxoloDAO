@@ -78,7 +78,7 @@ const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno
 type L3 = Record<Locale, string>;
 interface Foto { archivo?: string; ancho?: number; alto?: number; autor: string | null; licencia: string; licenciaUrl: string | null; pagina: string }
 interface Medio {
-  escena?: { archivo: string; ancho: number; alto: number; tipo: 'ia' | 'composicion'; nota: L3; fotos?: (Foto & { que: L3 })[] };
+  escena?: { archivo: string; ancho: number; alto: number; tipo: 'ia' | 'composicion'; aviso: L3; fotos?: (Foto & { que: L3 })[] };
   ambientes?: (Foto & { archivo: string; ancho: number; alto: number; que: L3 })[]; ambientesNota?: L3;
   presas?: { tipo: 'dato' | 'supuesto'; grupos: { key: number; name: L3; nombres?: { wild?: L3[]; captive?: L3[] } }[]; fuente: string };
 }
@@ -258,7 +258,7 @@ export function DetailDrawer(p: Props) {
         {medio?.escena && (
           <figure class="at-escena" data-escena={medio.escena.tipo}>
             <div class="at-escena-img"><img src={medio.escena.archivo} width={medio.escena.ancho} height={medio.escena.alto} alt={t.scientificName} loading="lazy" decoding="async" /><span class="at-genlbl">{ui.generatedLabel}</span></div>
-            <figcaption>{L(medio.escena.nota)}{medio.escena.fotos && <> {ui.scenePrey}: {medio.escena.fotos.map((x, i) => <>{i ? '; ' : ''}{L(x.que)}, {creditoFoto(x, true)}</>)}.</>}</figcaption>
+            <figcaption>{L(medio.escena.aviso)}{medio.escena.fotos && <> {ui.scenePrey}: {medio.escena.fotos.map((x, i) => <>{i ? '; ' : ''}{L(x.que)}, {creditoFoto(x, true)}</>)}.</>}</figcaption>
           </figure>
         )}
         {!ambDerecha && ambientes}
