@@ -1,10 +1,11 @@
 ---
 // The atlas on the home page, without a map (the map lives on /atlas/): the reach of the genus, Mexico to Canada, from the atlas
-// inventory; what the atlas offers, in the home's captions; one button to the locale's atlas.
+// inventory; what the atlas offers, in the home's captions; one button to the locale's atlas; under them, the atlas reel (ReelAtlas).
 import { type Locale, localePath, t } from '@/i18n/strings';
 import { uiText } from '@components/atlas/uiText';
 import { atlas, cifra, llenar } from '@/lib/inventarioHome';
 import { conTaxones } from '@/lib/taxones';
+import ReelAtlas from '@components/home/ReelAtlas.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -52,6 +53,9 @@ const atlasHref = localePath(locale, 'atlas/');
         </li>
       ))}
     </ul>
+  </div>
+  <div class="container-wide">
+    <ReelAtlas locale={locale} />
   </div>
 </section>
 
