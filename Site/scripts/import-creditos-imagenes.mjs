@@ -1,7 +1,7 @@
 // The credits of the species images, as data, from the plan's table (the plan repository, especies-imagenes-v3/creditos-imagenes.json), pinned to a commit.
 //   node scripts/import-creditos-imagenes.mjs <the plan repository checkout> <commit>
 // It reads the file AT that commit (git show), writes src/data/creditos-imagenes.json with only what the page shows (credit line, badge, author, licence, link: no repository path, no file name, no hash of a photo)
-// and scripts/fixtures/creditos-imagenes.lock.json with the commit and the sha256 of the source and of the output, which test-atlas.mjs checks. Last made from: bc40216 (32 entries).
+// and scripts/fixtures/creditos-imagenes.lock.json with the commit and the sha256 of the source and of the output, which test-atlas.mjs checks. Last made from: 0b775c5 (32 entries).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
