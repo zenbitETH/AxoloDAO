@@ -34,11 +34,13 @@ export const BAJAS_VISIBLE_NAMES: ReadonlySet<string> = new Set(['Loncho', 'Leuc
 // AjolotesExplorer's BAJAS_VISIBLE_NAMES — Panchita in particular is the last
 // A. andersoni the colony held; letting her fall through to the mexicanum
 // default would mislabel her on her own memorial once curators drop her row.
-// (Leucistica/Loncho species are the operativo report's own inference: blank in
-// the registry, AM recinto ⇒ A. mexicanum.)
+// (Leucistica's species is the operativo report's own inference: blank in the
+// registry, AM recinto ⇒ A. mexicanum. Loncho's is the founder's word of
+// 2026-12-08: A. andersoni. The registry leaves it blank too, and the same
+// recinto inference had labelled it A. mexicanum.)
 const BAJA_SPECIES_HINT: Record<string, SpeciesCode> = {
   Leucistica: 'A. mexicanum',
-  Loncho: 'A. mexicanum',
+  Loncho: 'A. andersoni',
   Panchita: 'A. andersoni',
   Goldy: 'A. mexicanum',
   // Las bajas del bundle no traen columna de especie —el ingest no la emite—, y

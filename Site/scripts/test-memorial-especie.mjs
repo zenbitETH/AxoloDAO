@@ -13,7 +13,7 @@ const bundle = JSON.parse(readFileSync(join(SITE, 'src/data/ajolotes/bundle.json
 
 // null: ni el registro ni una pista curada dicen la especie; el muro la deja en blanco. No se adivina.
 const ESPERADO = {
-  Loncho: ['A. mexicanum', 'inferencia del reporte operativo: especie en blanco en el registro, recinto AM'],
+  Loncho: ['A. andersoni', 'palabra del fundador, 8-dic-2026; el registro la deja en blanco y la inferencia por recinto decía mexicanum'],
   Leucistica: ['A. mexicanum', 'inferencia del reporte operativo: especie en blanco en el registro, recinto AM'],
   Panchita: ['A. andersoni', 'pista curada'],
   Goldy: ['A. mexicanum', 'pista curada'],
