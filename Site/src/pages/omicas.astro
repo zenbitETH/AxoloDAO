@@ -3,6 +3,13 @@
 // public/omicas/libreta.cifrada holds it encrypted (AES-256-GCM, key from the password with PBKDF2-SHA256, 600,000
 // rounds), written by the brain's cifrar-para-omicas.mjs after its embargo check. noindex here and in vercel.json, and
 // left out of the sitemap in astro.config.mjs. No layout: once the password is right the page is replaced by the notebook.
+// So the page writes its own share tags: a link to it in a chat shows public/og/omicas.jpg (drawn by scripts/og-omicas.mjs) and the line below,
+// which says what the page is and that it asks for a password; nothing of the notebook itself.
+const url = new URL('/omicas', Astro.site).href;
+const imagen = new URL('/og/omicas.jpg', Astro.site).href;
+const titulo = 'Libreta de ómicas · AxoloDAO';
+const descripcion = 'Vista previa con contraseña de la libreta de ómicas de AxoloDAO: de los átomos y el azar al análisis de datos en R.';
+const alt = 'Libreta de ómicas de AxoloDAO, vista previa con contraseña: el título junto a tres hélices de ADN en verde azulado, rosa y ocre.';
 ---
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
@@ -22,6 +29,23 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Libreta de ómicas · vista previa · AxoloDAO</title>
+<meta name="description" content={descripcion}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AxoloDAO">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descripcion}>
+<meta property="og:image" content={imagen}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={alt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={descripcion}>
+<meta name="twitter:image" content={imagen}>
+<meta name="twitter:image:alt" content={alt}>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

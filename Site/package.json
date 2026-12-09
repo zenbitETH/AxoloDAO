@@ -36,6 +36,7 @@
     "test:atlas:pantallas": "node scripts/test-atlas-pantallas.mjs",
     "test:atlas:especie": "node scripts/test-atlas-especie.mjs",
     "og:especies": "node scripts/og-especies.mjs",
+    "og:omicas": "node scripts/og-omicas.mjs",
     "test:species-sheet": "node scripts/test-species-sheet.mjs",
     "test:atlas:guardia": "node scripts/test-guardia-plantada.mjs",
     "test:hero-alcance": "node scripts/test-alcance-atestacion.mjs",
