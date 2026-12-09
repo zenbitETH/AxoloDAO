@@ -10,6 +10,24 @@
 
 import type { Baja, Bundle, Ejemplar, HistorialEntry, SpeciesCode } from './types';
 
+// La lista vive aquí, junto a las pistas de especie que deben cubrirla, para que AjolotesExplorer y
+// scripts/test-memorial-especie.mjs lean la misma.
+// Public Bajas wall is curated to named, individually-tracked specimens that
+// are part of the current Xolotlcalli memorial scope. The xlsx also holds
+// historical entries (Golden, Moka, Guajolote, Jaffy) plus unnamed mexicanum
+// larvae, still under memorial-scope review; these are filtered here rather
+// than removed from source so the raw operativo file stays the system of
+// record. Update this list when curators memorialize a new specimen.
+// 'Andersoni 1' se memorializa el 2026-09-16. El nombre va con la grafía que
+// produce el ingest, no con la del registro: la hoja escribe «Andersonii 1» con
+// doble i, y `visibleBajas` empareja por nombre EXACTO contra bundle.bajas, así
+// que la grafía del registro no encontraría nada y la tarjeta no aparecería.
+// 'Larva 2' se memorializa el 2026-09-24: murió el 23 de septiembre, con la causa todavía
+// desconocida, y la Hoja aún no registra la baja; su entrada sale de synthLarva2Baja.
+// The forensic postmortem covers every named death, so the wall shows them all for review
+// (Guajolote, Jaffy, Moka and Golden join on 2026-09-25).
+export const BAJAS_VISIBLE_NAMES: ReadonlySet<string> = new Set(['Loncho', 'Leucistica', 'Panchita', 'Goldy', 'Andersoni 1', 'Larva 2', 'Guajolote', 'Jaffy', 'Moka', 'Golden']);
+
 // Species for every curated memorial specimen, so a baja that has been dropped
 // from the Dashboard sheet (no ejemplares row) still shows its TRUE species
 // instead of a fabricated default. This MUST cover every name in
