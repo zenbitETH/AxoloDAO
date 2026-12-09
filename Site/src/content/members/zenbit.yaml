@@ -13,9 +13,7 @@ description:
   en: Node focused on research, development and innovation in public digital infrastructure, open-source software and Ethereum-based public goods. Coordinates AxoloDAO's technical and data backbone.
   pt: Nó dedicado a pesquisa, desenvolvimento e inovação em infraestrutura pública digital, software de código aberto e bens públicos no Ethereum. Coordena a base técnica e de dados da AxoloDAO.
 socials:
-  - platform: x
-    url: https://x.com/zenbitMX
-    handle: '@zenbitMX'
+  # X (@zenbitMX) is off until the account carries the AxoloDAO identity (8-dic)
   - platform: instagram
     url: https://instagram.com/zenbit.eth
     handle: '@zenbit.eth'

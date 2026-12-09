@@ -2,6 +2,8 @@
 import { type Locale, t, localePath } from '@/i18n/strings';
 
 export const XOVI_URL = 'https://xovi.axolodao.org';
+/** AxoloDAO's public repository: the site and the atlas; «Cómo participar» sends contributors here */
+export const REPO_URL = 'https://github.com/zenbitETH/AxoloDAO';
 
 export interface EnlacePrincipal { href: string; label: string; external?: boolean; clave: 'atlas' | 'xovi' | 'datos' }
 

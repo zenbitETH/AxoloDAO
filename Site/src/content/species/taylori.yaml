@@ -13,7 +13,8 @@ description: |-
 habitat: Habita en aguas salobres profundas de la Laguna de Alchichica (Aguilar-Miguel, 2005).
 distribution: Su distribución está restringida a la Laguna de Alchichica, en el Municipio de Tepehuayo, Puebla.
 threats: Las principales amenazas de esta especie es la pérdida del hábitat y la contaminación y extracción del agua de la de la Laguna de Alchichica (IUCN SSC Amphibian Specialist Group, 2015a).
-feeding: No existen datos específicos sobre su alimentación, pero se puede asumir que se alimentan de invertebrados terrestres y acuáticos pequeños.
+feeding: |-
+  En su hábitat natural: no hay datos publicados de su dieta; el PACE de SEMARNAT (2018) supone que come invertebrados pequeños, terrestres y acuáticos.
 reproduction: Los organismos son reproductivos cuando alcanzan los 70 mm de LHC.
 localityType: “Laguna Alchichica, Puebla, México, alrededor de 24 km al suroeste Perote”.
 characterizedBy: Brandon et al, 1981

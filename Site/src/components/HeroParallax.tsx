@@ -3,22 +3,20 @@ import { useEffect, useRef } from 'preact/hooks';
 // The DNA shapes live in the side gutters, outside the hero's text columns (review, 22-oct: they covered the subtitle, the problem/solution
 // blocks and the sections below); the logo alone floats in the centre, behind the title, at low opacity. They only show on screens wide enough to have gutters, and the whole stage fades once the first
 // section after the hero (#atlas) reaches the upper half of the screen.
+// Six B-DNA helices, three in each gutter, each side with the three AxoloDAO accents (8-dic: the founder dropped the curled strands,
+// dnaShape.svg, and asked for the omics notebook's helix on both sides, in all the brand colours)
 const DNA_STRANDS = [
-  { top: '10%', left: '1.5%', size: 150, shape: 'strand',   rot: -14, dur: 22, delay: 0,   depth: 0.32, hue: 'teal' },
-  { top: '14%', left: '87%',  size: 170, shape: 'infinity', rot: 10,  dur: 28, delay: -6,  depth: 0.55, hue: 'rosa' },
-  { top: '50%', left: '2%',   size: 130, shape: 'strand',   rot: 6,   dur: 34, delay: -12, depth: 0.45, hue: 'ocre' },
-  { top: '62%', left: '88%',  size: 150, shape: 'infinity', rot: -22, dur: 24, delay: -3,  depth: 0.65, hue: 'teal' },
-  { top: '38%', left: '93%',  size: 80,  shape: 'strand',   rot: 28,  dur: 30, delay: -9,  depth: 0.75, hue: 'teal' },
+  { top: '17%', left: '1.5%', size: 150, rot: -14, dur: 26, delay: 0,   depth: 0.35, hue: 'teal' },
+  { top: '43%', left: '3%',   size: 125, rot: 18,  dur: 32, delay: -11, depth: 0.6,  hue: 'ocre' },
+  { top: '68%', left: '1%',   size: 150, rot: -6,  dur: 22, delay: -5,  depth: 0.45, hue: 'rosa' },
+  { top: '19%', left: '87%',  size: 160, rot: 10,  dur: 28, delay: -6,  depth: 0.55, hue: 'rosa' },
+  { top: '45%', left: '90%',  size: 120, rot: -18, dur: 30, delay: -14, depth: 0.75, hue: 'teal' },
+  { top: '67%', left: '88%',  size: 150, rot: -22, dur: 24, delay: -3,  depth: 0.65, hue: 'ocre' },
 ] as const;
 
-const SHAPE_ASPECT: Record<'strand' | 'infinity', number> = {
-  strand: 1.36,   // tall organic curve (dnaShape.svg)
-  infinity: 0.49, // wide double-lobe (dnaInfinity.svg, 820x400)
-};
-const SHAPE_URL: Record<'strand' | 'infinity', string> = {
-  strand: '/logos/dnaShape.svg',
-  infinity: '/logos/dnaInfinity.svg',
-};
+// B-DNA, two turns, side view (dnaInfinity.svg, 786x254, drawn by scripts/generar-adn.py)
+const ADN_ASPECT = 0.323;
+const ADN_URL = '/logos/dnaInfinity.svg';
 
 const HUE_COLOR: Record<'teal' | 'rosa' | 'ocre', string> = {
   teal: '#009C9C',
@@ -33,8 +31,24 @@ export default function HeroParallax() {
     const stage = stageRef.current;
     if (!stage) return;
 
+    // the stage belongs to the hero: hidden from the moment #atlas reaches the upper part of the screen and for the rest of the page below it
+    // (until 8-dic it came back once #atlas scrolled past, behind every later section); this is not motion, so it runs with reduced motion too
+    const species = document.getElementById('atlas') ?? document.getElementById('species');
+    let io: IntersectionObserver | null = null;
+    if (species) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          const debajo = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+          stage.style.setProperty('--stage-opacity', debajo ? '1' : '0');
+        },
+        // only once #atlas reaches the upper part of the screen: on a 1080-high screen it already shows below the hero at load
+        { threshold: 0, rootMargin: '0px 0px -55% 0px' },
+      );
+      io.observe(species);
+    }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (reduced) return () => io?.disconnect();
 
     let raf = 0;
     let latest = 0;
@@ -48,19 +62,6 @@ export default function HeroParallax() {
       latest = window.scrollY;
       if (!raf) raf = requestAnimationFrame(update);
     };
-
-    const species = document.getElementById('atlas') ?? document.getElementById('species');
-    let io: IntersectionObserver | null = null;
-    if (species) {
-      io = new IntersectionObserver(
-        ([entry]) => {
-          stage.style.setProperty('--stage-opacity', entry.isIntersecting ? '0' : '1');
-        },
-        // only once #atlas reaches the upper part of the screen: on a 1080-high screen it already shows below the hero at load
-        { threshold: 0, rootMargin: '0px 0px -55% 0px' },
-      );
-      io.observe(species);
-    }
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -97,13 +98,13 @@ export default function HeroParallax() {
             top: s.top,
             left: s.left,
             width: `${s.size}px`,
-            height: `${s.size * SHAPE_ASPECT[s.shape]}px`,
+            height: `${s.size * ADN_ASPECT}px`,
             color: HUE_COLOR[s.hue],
             ['--depth' as any]: s.depth,
             ['--rot0' as any]: `${s.rot}deg`,
             ['--spin-dur' as any]: `${s.dur}s`,
             ['--spin-delay' as any]: `${s.delay}s`,
-            ['--mask-url' as any]: `url('${SHAPE_URL[s.shape]}')`,
+            ['--mask-url' as any]: `url('${ADN_URL}')`,
           }}
         >
           <div class="hero-parallax-spin hero-parallax-dna" />

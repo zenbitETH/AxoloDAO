@@ -72,5 +72,12 @@ const { id, locale } = Astro.props;
     native.querySelectorAll('[data-close]').forEach((btn) => {
       btn.addEventListener('click', () => native.close());
     });
+    // its openers: any element with data-modal="<this dialog's id>". The page-level opener this replaces left with the nodes section on 12-oct,
+    // and from then on no popup opened (the concept cards); each dialog now wires its own, so it travels with the component
+    if (native.id) {
+      document.querySelectorAll(`[data-modal="${CSS.escape(native.id)}"]`).forEach((trigger) => {
+        trigger.addEventListener('click', () => native.showModal());
+      });
+    }
   });
 </script>

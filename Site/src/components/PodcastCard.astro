@@ -7,18 +7,13 @@ const { locale } = Astro.props;
 
 const PLAYLIST_ID = 'PLv7U-stID9gtb-Tx_JKIXBWPdKl1spBnS';
 const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
-// Playlist thumbnails are not directly accessible — the YT thumbnail CDN takes
-// a video id, not a playlist id. The onerror handler below hides a broken
-// thumbnail so we fall back to the static gradient + play button only.
-const THUMB = `https://i.ytimg.com/vi/${PLAYLIST_ID}/maxresdefault.jpg`;
+// The series cover, served from the site so nothing is asked of YouTube before play. Until 8-dic the card asked YouTube for a thumbnail under the
+// playlist's id, which is not a video id: YouTube answered 404 with its grey placeholder, and the browser showed that. The cover is the one set on
+// the playlist's first video (episode 24, 8RYbbXfJEmE), cut to the logo without its episode number and date, since the card plays the whole list.
+const PORTADA = '/videos/podcast/portada-serie.jpg';
 ---
 
 <article class="glass glass-hover flex flex-col overflow-hidden rounded-3xl p-6">
-  <header class="mb-4">
-    <h3 class="font-display text-2xl">{t(locale, 'news.podcast.title')}</h3>
-    <p class="mt-1 line-clamp-1 text-sm text-white/70">{t(locale, 'news.podcast.subtitle')}</p>
-  </header>
-
   <div
     class="podcast-embed group relative aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-mid-navy via-navy to-dark-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/70"
     data-playlist-id={PLAYLIST_ID}
@@ -27,16 +22,18 @@ const THUMB = `https://i.ytimg.com/vi/${PLAYLIST_ID}/maxresdefault.jpg`;
     aria-label={t(locale, 'news.podcast.play')}
   >
     <img
-      src={THUMB}
+      src={PORTADA}
       alt=""
+      width="1102"
+      height="620"
       loading="lazy"
       decoding="async"
       class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-      onerror="this.style.display='none'"
     />
-    <div class="absolute inset-0 flex items-center justify-center">
-      <div class="grid h-16 w-16 place-items-center rounded-full bg-rosa/90 text-white shadow-neon-rosa transition-transform duration-200 group-hover:scale-110">
-        <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7 translate-x-0.5" aria-hidden="true">
+    <!-- the button sits in the empty band under «Podcast», not on the wordmark -->
+    <div class="absolute inset-x-0 bottom-[7%] flex justify-center">
+      <div class="grid h-12 w-12 place-items-center rounded-full bg-rosa/90 text-white shadow-neon-rosa transition-transform duration-200 group-hover:scale-110 sm:h-16 sm:w-16">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 translate-x-0.5 sm:h-7 sm:w-7" aria-hidden="true">
           <path d="M8 5v14l11-7z" />
         </svg>
       </div>

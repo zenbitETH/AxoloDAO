@@ -12,9 +12,9 @@ const ens = [
 ];
 
 const taglineParts: Record<Locale, { prefix: string; suffix: string }> = {
-  es: { prefix: 'Construido en ethereum con ❤️. Impulsado por ajolotes y ', suffix: '.' },
-  en: { prefix: 'Built on ethereum with ❤️. Powered by axolotls and ',       suffix: '.' },
-  pt: { prefix: 'Construído em ethereum com ❤️. Movido por axolotes e ',     suffix: '.' },
+  es: { prefix: 'Hecho por ',   suffix: ' con ❤️ en Ethereum.' },
+  en: { prefix: 'Made by ',     suffix: ' with ❤️ on Ethereum.' },
+  pt: { prefix: 'Feito pela ',  suffix: ' com ❤️ no Ethereum.' },
 };
 const tag = taglineParts[locale];
 ---
@@ -34,7 +34,6 @@ const tag = taglineParts[locale];
         {t(locale, 'footer.socials')}
       </h3>
       <ul class="space-y-2 text-base text-white/70">
-        <li><a class="hover:text-teal" href="https://x.com/zenbitMX">X / Twitter</a></li>
         <li><a class="hover:text-teal" href="https://github.com/zenbitETH/AxoloDAO">GitHub</a></li>
         <li><a class="hover:text-teal" href="https://www.instagram.com/zenbit.eth/">Instagram · Zenbit</a></li>
         <li><a class="hover:text-teal" href="https://www.instagram.com/axolodao/">Instagram · AxoloDAO</a></li>

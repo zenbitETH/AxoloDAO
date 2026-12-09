@@ -1,0 +1,152 @@
+{
+ "_doc": "Piezas publicadas en Instagram y YouTube por especie, para la pestaña «Redes» del atlas. Fuentes: el RSS público del canal de YouTube (títulos y fechas leídos el 8-dic-2026), los registros de publicación y los pies de cada pieza. especies: las que la pieza nombra en pantalla o en su pie (el reel del centro: las 13 de su pie de Instagram). propia: la pieza es de esa especie. soloEnlace: se enlaza sin portada ni reproductor (la del reel azul muestra un ejemplar en cautiverio). El reel del atlas («32 especies») va aparte, por idioma, en src/lib/reelAtlas.ts. Fuera: las grabaciones de septiembre del canal y el reel de Instagram de rivulare, que no consta publicado. Todas usan IA (voz, ilustraciones o video), como dice cada publicación.",
+ "piezas": [
+  {
+   "id": "e01-short",
+   "especies": [
+    "mexicanum"
+   ],
+   "propia": true,
+   "fecha": "2026-11-14",
+   "youtube": "kRgqhdWN9mg",
+   "poster": "/atlas/redes/kRgqhdWN9mg.jpg",
+   "titulo": "Ajolote mexicano: ¿por qué tiene branquias de adulto? Dónde vive y quién lo conserva"
+  },
+  {
+   "id": "e01-reel",
+   "especies": [
+    "mexicanum"
+   ],
+   "propia": true,
+   "fecha": "2026-11-11",
+   "instagram": "https://www.instagram.com/reel/DfnT8iPh7bu/",
+   "tipo": "reel"
+  },
+  {
+   "id": "e01-carrusel",
+   "especies": [
+    "mexicanum"
+   ],
+   "propia": true,
+   "fecha": "2026-12-02",
+   "instagram": "https://www.instagram.com/p/Dgd9s_SGtul/",
+   "tipo": "carrusel"
+  },
+  {
+   "id": "e02-short",
+   "especies": [
+    "altamirani"
+   ],
+   "propia": true,
+   "fecha": "2026-11-26",
+   "youtube": "BE4KNS3f4q8",
+   "poster": "/atlas/redes/BE4KNS3f4q8.jpg",
+   "titulo": "¿El ajolote se convierte en salamandra? El de montaña, casi siempre"
+  },
+  {
+   "id": "e02-carrusel",
+   "especies": [
+    "altamirani"
+   ],
+   "propia": true,
+   "fecha": "2026-11-18",
+   "instagram": "https://www.instagram.com/p/Df5-6ZnFli4/",
+   "tipo": "carrusel"
+  },
+  {
+   "id": "e02-reel",
+   "especies": [
+    "altamirani"
+   ],
+   "propia": true,
+   "fecha": "2026-12-03",
+   "instagram": "https://www.instagram.com/reel/DggKI-ZN_K2/",
+   "tipo": "reel"
+  },
+  {
+   "id": "e03-short",
+   "especies": [
+    "rivulare"
+   ],
+   "propia": true,
+   "fecha": "2026-12-08",
+   "youtube": "EPyy__Oqmpk",
+   "poster": "/atlas/redes/EPyy__Oqmpk.jpg",
+   "titulo": "¿Ajolote para siempre o salamandra? Este casi siempre se transforma"
+  },
+  {
+   "id": "e03-carrusel",
+   "especies": [
+    "rivulare"
+   ],
+   "propia": true,
+   "fecha": "2026-11-28",
+   "instagram": "https://www.instagram.com/p/DgTSGQVlu5i/",
+   "tipo": "carrusel"
+  },
+  {
+   "id": "e04-carrusel",
+   "especies": [
+    "velasci"
+   ],
+   "propia": true,
+   "fecha": "2026-12-06",
+   "instagram": "https://www.instagram.com/p/DgoEyqiEaLn/",
+   "tipo": "carrusel"
+  },
+  {
+   "id": "centro",
+   "especies": [
+    "altamirani",
+    "amblycephalum",
+    "andersoni",
+    "bombypellum",
+    "dumerilii",
+    "granulosum",
+    "leorae",
+    "lermaense",
+    "mexicanum",
+    "ordinarium",
+    "rivulare",
+    "taylori",
+    "velasci"
+   ],
+   "propia": false,
+   "fecha": "2026-12-07",
+   "youtube": "31PWaMPRQdQ",
+   "poster": "/atlas/redes/31PWaMPRQdQ.jpg",
+   "instagram": "https://www.instagram.com/reel/DgRCfnhNX_Y/",
+   "titulo": "¿Dónde viven los ajolotes del centro de México? Las 13 especies, lago por lago"
+  },
+  {
+   "id": "agua-fria",
+   "especies": [
+    "altamirani",
+    "andersoni",
+    "leorae",
+    "mexicanum",
+    "ordinarium"
+   ],
+   "propia": false,
+   "fecha": "2026-11-17",
+   "youtube": "4lSr1YirMUo",
+   "poster": "/atlas/redes/4lSr1YirMUo.jpg",
+   "instagram": "https://www.instagram.com/reel/Df2ri93tU5Q/",
+   "titulo": "¿Los ajolotes viven en agua fría o caliente? Xochimilco y arroyos de montaña"
+  },
+  {
+   "id": "azul",
+   "especies": [
+    "laterale",
+    "mexicanum",
+    "tigrinum"
+   ],
+   "propia": false,
+   "fecha": "2026-12-04",
+   "youtube": "26QhekEV5Vg",
+   "soloEnlace": true,
+   "instagram": "https://www.instagram.com/reel/DgiXsSGtmwd/",
+   "titulo": "¿El ajolote azul de Minecraft existe en la vida real? Su pariente azulado es otra especie"
+  }
+ ]
+}
