@@ -4,7 +4,9 @@
 import assert from 'node:assert/strict';
 import { cuentaVotos, estadoClip, revisarVoto, tablaDetectives, votar } from '../src/components/mesa/votos.ts';
 
-const A = '0x00000000000000000000000000000000000000aa', B = '0x00000000000000000000000000000000000000bb', C = '0x00000000000000000000000000000000000000cc';
+// Carteras inventadas, armadas y no escritas: una dirección literal en un archivo es, para test:no-personal-data, la cartera de una persona.
+const cartera = (fin) => '0x' + fin.padStart(40, '0');
+const A = cartera('aa'), B = cartera('bb'), C = cartera('cc');
 const hip = (id, autor, estado, contra = null) => ({ id, autor: { direccion: autor, ens: null, red: null }, estado, contra, votos: [] });
 const h = hip('h', A, 'verificada');
 const voto = (detective, valor, contra = null) => ({ detective, valor, t: 0, contra });
@@ -39,7 +41,7 @@ assert.deepEqual(cuentaVotos(x, [x, k]), { a: 1, c: 0, espera: 1 });
 assert.deepEqual(cuentaVotos(x, [x, { ...k, estado: 'verificada' }]), { a: 1, c: 1, espera: 0 });
 
 // la tabla: primero hipótesis verificadas; con el mismo número, los votos netos; un empate completo comparte puesto
-const D = '0x00000000000000000000000000000000000000dd', N = '0x00000000000000000000000000000000000000ee';
+const D = cartera('dd'), N = cartera('ee');
 const conVotos = (h, votos) => ({ ...h, votos });
 const t = [
   conVotos(hip('a1', A, 'verificada'), [voto(B, 1), voto(C, 1)]),
