@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 import { spawnSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +28,6 @@ export default defineConfig({
   output: 'static',
   integrations: [
     preact({ compat: false }),
-    tailwind({ applyBaseStyles: false }),
     sitemap({
       // the password preview of the omics notebook (src/pages/omicas.astro) is noindex and stays out of the sitemap
       filter: (page) => !/^\/(en\/|pt\/)?omicas\/?$/.test(new URL(page).pathname),
@@ -49,5 +49,8 @@ export default defineConfig({
   },
   vite: {
     build: { assetsInlineLimit: 0 },
+    // Tailwind 3 through PostCSS: the same two plugins, in the same order, that @astrojs/tailwind added (its last release stops at Astro 5).
+    // No base styles are injected (it ran with applyBaseStyles: false) and no postcss config file is read (there is none).
+    css: { postcss: { plugins: [tailwindcss(), autoprefixer()] } },
   },
 });
