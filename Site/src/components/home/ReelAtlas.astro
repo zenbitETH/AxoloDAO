@@ -84,8 +84,10 @@ const ilustracion = (especie: string) => (existsSync(join(process.cwd(), 'public
 
 <style>
   /* one row of 9:16 covers that scrolls sideways, one cover per snap; the right edge fades while there is more to see. The scroll padding
-     matches the row's padding, so the first cover snaps to a scroll of 0 and the «earlier» arrow turns off there */
-  .serie-fila { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; overscroll-behavior-x: contain; margin: 0; padding: 0.25rem 0.25rem 1rem; list-style: none; scrollbar-width: thin; }
+     matches the row's padding, so the first cover snaps to a scroll of 0 and the «earlier» arrow turns off there. `position: relative` makes the
+     row the containing block of the covers' screen-reader labels (sr-only is absolute): without it they anchor to <body>, the row's
+     overflow does not clip them, and the labels of the covers off to the right widen the whole page on a phone (799 px at 390) */
+  .serie-fila { position: relative; display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; overscroll-behavior-x: contain; margin: 0; padding: 0.25rem 0.25rem 1rem; list-style: none; scrollbar-width: thin; }
   .serie-fila:not([data-fin='1']) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
   .serie-fila:focus-visible { outline: 2px solid rgb(0 156 156); outline-offset: 4px; border-radius: 1.5rem; }
   .serie-item { flex: 0 0 12.5rem; scroll-snap-align: start; }
