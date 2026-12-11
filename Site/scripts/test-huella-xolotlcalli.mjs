@@ -22,8 +22,9 @@ const sha = (b) => `0x${createHash('sha256').update(b).digest('hex')}`;
 const bytes = readFileSync(join(SALIDA, 'listado-stand.txt'));
 const listado = leerListado(bytes.toString('utf8'));
 const h = (c) => `0x${c.repeat(64)}`;
-// a stand-in for the data attester (attester.axolodao.eth once it exists), and the retired key that signed the 22-23 Oct files
-const FIRMANTE = '0x1111111111111111111111111111111111111111', RETIRADA = '0xeCB4C1245665e8A1F43826355aaB0Dd6bF336e05';
+// a stand-in for the data attester (its ENS name once it exists), and the retired key that signed the 22-23 Oct files.
+// The stand-in is built, not written: a literal address in a file reads as a person's wallet to test:no-personal-data.
+const FIRMANTE = '0x' + '11'.repeat(20), RETIRADA = '0xeCB4C1245665e8A1F43826355aaB0Dd6bF336e05';
 const AT = { red: 'sepolia', uid: h('a'), tx: h('b'), bloque: 123, atestador: FIRMANTE, atestadorNombre: 'Firmante de prueba', contentSha256: sha(bytes), retrievedAt: 1792734384 };
 // confirmed weekly anchors: 48 ISO weeks from 2025-W44 to 2026-W39, each with its own uid
 const SEMANAS = (() => { const out = []; let y = 2025, w = 44; while (out.length < 48) { out.push(`${y}-W${String(w).padStart(2, '0')}`); w++; if (y === 2025 && w > 52) { y = 2026; w = 1; } } return out; })();

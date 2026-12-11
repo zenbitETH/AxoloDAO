@@ -355,7 +355,7 @@
     --strand-scale: 0.48;
   }
 }
-/* The DNA helices use dnaInfinity.svg as a mask so the same <div> can inherit any color.
+/* The DNA helices use adn-helice.svg as a mask so the same <div> can inherit any color.
    The SVG URL is set per helix via --mask-url. */
 .hero-parallax-dna {
   width: 100%;

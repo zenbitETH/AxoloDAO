@@ -10,17 +10,37 @@
 
 import type { Baja, Bundle, Ejemplar, HistorialEntry, SpeciesCode } from './types';
 
+// La lista vive aquí, junto a las pistas de especie que deben cubrirla, para que AjolotesExplorer y
+// scripts/test-memorial-especie.mjs lean la misma.
+// Public Bajas wall is curated to named, individually-tracked specimens that
+// are part of the current Xolotlcalli memorial scope. The xlsx also holds
+// historical entries (Golden, Moka, Guajolote, Jaffy) plus unnamed mexicanum
+// larvae, still under memorial-scope review; these are filtered here rather
+// than removed from source so the raw operativo file stays the system of
+// record. Update this list when curators memorialize a new specimen.
+// 'Andersoni 1' se memorializa el 2026-09-16. El nombre va con la grafía que
+// produce el ingest, no con la del registro: la hoja escribe «Andersonii 1» con
+// doble i, y `visibleBajas` empareja por nombre EXACTO contra bundle.bajas, así
+// que la grafía del registro no encontraría nada y la tarjeta no aparecería.
+// 'Larva 2' se memorializa el 2026-09-24: murió el 23 de septiembre, con la causa todavía
+// desconocida, y la Hoja aún no registra la baja; su entrada sale de synthLarva2Baja.
+// The forensic postmortem covers every named death, so the wall shows them all for review
+// (Guajolote, Jaffy, Moka and Golden join on 2026-09-25).
+export const BAJAS_VISIBLE_NAMES: ReadonlySet<string> = new Set(['Loncho', 'Leucistica', 'Panchita', 'Goldy', 'Andersoni 1', 'Larva 2', 'Guajolote', 'Jaffy', 'Moka', 'Golden']);
+
 // Species for every curated memorial specimen, so a baja that has been dropped
 // from the Dashboard sheet (no ejemplares row) still shows its TRUE species
 // instead of a fabricated default. This MUST cover every name in
 // AjolotesExplorer's BAJAS_VISIBLE_NAMES — Panchita in particular is the last
 // A. andersoni the colony held; letting her fall through to the mexicanum
 // default would mislabel her on her own memorial once curators drop her row.
-// (Leucistica/Loncho species are the operativo report's own inference: blank in
-// the registry, AM recinto ⇒ A. mexicanum.)
+// (Leucistica's species is the operativo report's own inference: blank in the
+// registry, AM recinto ⇒ A. mexicanum. Loncho's is the founder's word of
+// 2026-12-08: A. andersoni. The registry leaves it blank too, and the same
+// recinto inference had labelled it A. mexicanum.)
 const BAJA_SPECIES_HINT: Record<string, SpeciesCode> = {
   Leucistica: 'A. mexicanum',
-  Loncho: 'A. mexicanum',
+  Loncho: 'A. andersoni',
   Panchita: 'A. andersoni',
   Goldy: 'A. mexicanum',
   // Las bajas del bundle no traen columna de especie —el ingest no la emite—, y

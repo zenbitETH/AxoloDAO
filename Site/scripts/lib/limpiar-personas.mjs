@@ -35,7 +35,7 @@ export function huellaDe(ficha) {
 
 export const CLAVES_DE_PERSONAS = new Set(['autor', 'autor2', 'autorPrincipal', 'autorSecundario', 'authors', 'lab_case', 'labCase']);
 /** Los nombres ENS de organizaciones, que sí pueden aparecer. */
-export const ENS_DE_ORGANIZACION = new Set(['axolodao.eth', 'treasury.axolodao.eth', 'zenbit.axolodao.eth', 'xolotlcalli.axolodao.eth', 'ndali.axolodao.eth', 'zenbit.eth']);
+export const ENS_DE_ORGANIZACION = new Set(['axolodao.eth', 'treasury.axolodao.eth', 'zenbit.axolodao.eth', 'firmas.zenbit.axolodao.eth', 'xolotlcalli.axolodao.eth', 'ndali.axolodao.eth', 'zenbit.eth']);
 
 export const RE_ENS = /\b[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)*\.eth\b/gi;
 export const RE_CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
