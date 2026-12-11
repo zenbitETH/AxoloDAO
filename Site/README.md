@@ -41,9 +41,9 @@ npm run check        # astro check (TypeScript + template diagnostics)
 
 ## Content model
 
-Astro content collections are declared in `src/content/config.ts`: `members`, `partners`, `projects`,
-`species` and `news`. All five are `type: 'data'` (YAML, no MDX bodies), and every user-facing string is
-a `{ es, en, pt }` object validated by Zod.
+Astro content collections are declared in `src/content.config.ts`: `members`, `partners`, `projects`,
+`species` and `news`. Each one loads the YAML files of its folder under `src/content/` (no MDX bodies), and
+every user-facing string is a `{ es, en, pt }` object validated by Zod.
 
 | Collection | Edited by hand? | Current entries |
 |---|---|---|
@@ -177,7 +177,7 @@ Configured in `astro.config.mjs` (source: `astro.config.mjs`, 2026-09-02):
 - `@astrojs/sitemap` emits the `es-MX` / `en-US` / `pt-BR` alternates
 
 UI strings live in `src/i18n/strings.ts`; content strings live inside each YAML entry as `{ es, en, pt }`,
-enforced by the Zod schemas in `src/content/config.ts`. Adding a locale means touching all three places plus
+enforced by the Zod schemas in `src/content.config.ts`. Adding a locale means touching all three places plus
 a page file per route under `src/pages/<locale>/`.
 
 ## Map state ID validation
