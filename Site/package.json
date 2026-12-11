@@ -89,5 +89,8 @@
     "playwright-core": "^1.63.0",
     "svgo": "^3.3.5",
     "yaml": "^2.6.1"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.11"
   }
 }
