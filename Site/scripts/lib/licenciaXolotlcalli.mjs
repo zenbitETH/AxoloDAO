@@ -1,5 +1,5 @@
 // The text of LicenseRef-registros-piloto-xolotlcalli (/xolotlcalli/datos/licencia/): variant B′, non-commercial (the founder, 17-nov-2026), in
-// maggia's corrected wording (review of 17-nov-2026), verbatim. It lives outside every attested listing, so publishing or versioning it changes
+// the corrected wording of the legal review of 17-nov-2026, verbatim. It lives outside every attested listing, so publishing or versioning it changes
 // no fingerprint. The build refuses to write it while its publication date or its contact mailbox are missing: a licence page with a
 // placeholder never ships. Plain HTML, no script.
 import { NOMBRE_SITIO } from './huella.mjs';
