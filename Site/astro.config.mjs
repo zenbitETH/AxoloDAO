@@ -54,9 +54,13 @@ export default defineConfig({
     build: {
       assetsInlineLimit: 0,
       // CSS is still minified by esbuild, as under Astro 5. Vite 8's default minifier, Lightning CSS, rewrites the CSS for the newest browsers:
-      // where a backdrop-filter is followed by its -webkit- twin it keeps only the twin (Chrome and Firefox then draw no blur), it turns
+      // where a backdrop-filter is followed by its -webkit- twin it keeps only the twin (Chrome then draws no blur), it turns
       // min-width queries into range syntax (Safari before 16.4 ignores them) and it drops the -webkit- test from @supports.
       cssMinify: 'esbuild',
+      // Astro builds for 'esnext', so esbuild would keep the range syntax (`width >= 640px`) that Astro 7's compiler writes into component
+      // styles, and Safari before 16.4 and Chromium before 104 ignore those queries. Each entry is the last version without range syntax:
+      // esbuild writes the queries back as min-width and max-width, and adds -webkit-backdrop-filter where Safari before 18 needs it.
+      cssTarget: ['chrome103', 'edge103', 'safari16.3', 'ios16.3'],
     },
     // Tailwind 3 through PostCSS: the same two plugins, in the same order, that @astrojs/tailwind added (its last release stops at Astro 5).
     // No base styles are injected (it ran with applyBaseStyles: false) and no postcss config file is read (there is none).
