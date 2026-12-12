@@ -1,5 +1,5 @@
 // The Equipo fingerprint page (lib/huellaEquipo.mjs): unsigned, it claims nothing is registered; signed, it names the network, the attestation,
-// the transaction with its block and the attester, and only an attestation of THIS listing is accepted. Either way it carries maggia's four
+// the transaction with its block and the attester, and only an attestation of THIS listing is accepted. Either way it carries the legal review's four
 // lines (17-nov-2026) and the verification sentence verbatim, never the first fingerprint's LIMITES sentence nor anything about causes of death,
 // and gives every file a licence. The served folder holds exactly the listed files.
 //   node scripts/test-huella-equipo.mjs
@@ -34,7 +34,7 @@ for (const [nombre, at] of [['unsigned', null], ['signed', AT]]) {
   const html = paginaEquipo(listado, at, { sha256Listado: sha(bytes) });
   const intro = texto((html.match(/<section data-huella-intro>([\s\S]*?)<\/section>/) ?? [])[1]);
   ok(texto(/<h1>([\s\S]*?)<\/h1>/.exec(html)?.[1]) === H1, 'the h1');
-  for (const [l, t] of [['covers', CUBRE], ['leaves out', FUERA], ['placement', REPARTO], ['frozen copy', NATURALEZA], ['verification', FRASE]]) ok(intro.includes(texto(esc(t))), `maggia's «${l}» line, verbatim`);
+  for (const [l, t] of [['covers', CUBRE], ['leaves out', FUERA], ['placement', REPARTO], ['frozen copy', NATURALEZA], ['verification', FRASE]]) ok(intro.includes(texto(esc(t))), `the legal review's «${l}» line, verbatim`);
   ok(!html.includes(esc(LIMITES)) && !intro.includes(texto(esc(LIMITES))), 'never the first fingerprint\'s LIMITES sentence');
   ok(!/causas? de (la )?baja/i.test(texto(html)), 'nothing about causes of death, either way');
   ok(archivosSinLicencia(html, listado).length === 0, 'every file shows its licence');
@@ -60,7 +60,7 @@ ok(lanza, 'and the page refuses to render');
 ok(L.problemasDeLaLicencia({ publicada: '2026-11-18', contacto: 'Nombre Persona' }).length === 1, 'control: a name is not a mailbox');
 const lic = L.paginaLicencia({ publicada: '2026-11-18', contacto: 'datos@example.org' });
 ok(texto(lic).includes('hacer todo lo anterior sólo con fines no comerciales.') && texto(lic).includes('Esta licencia no autoriza ningún uso comercial.'), 'variant B′: non-commercial, verbatim');
-ok(texto(lic).includes('Si no cumples la cláusula 3, o usas los archivos con fines comerciales, el permiso termina para ti.'), 'clause 6: commercial use also ends the permission (maggia, second round)');
+ok(texto(lic).includes('Si no cumples la cláusula 3, o usas los archivos con fines comerciales, el permiso termina para ti.'), 'clause 6: commercial use also ends the permission (legal review, second round)');
 ok(!/escribe a Zenbit/i.test(lic), 'no promise of a commercial licence from Zenbit');
 ok(lic.includes(L.BUNDLES.equipo) && listado.bundles.some((b) => b.id === L.BUNDLES.equipo), 'names the Equipo bundle that is served');
 for (const [n, at] of [['unsigned', null], ['signed', AT]]) ok(paginaEquipo(listado, at, { sha256Listado: sha(bytes) }).includes('href="/xolotlcalli/datos/licencia/"'), `the Equipo page (${n}) links the licence`);
