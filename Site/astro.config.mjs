@@ -58,9 +58,11 @@ export default defineConfig({
       // min-width queries into range syntax (Safari before 16.4 ignores them) and it drops the -webkit- test from @supports.
       cssMinify: 'esbuild',
       // Astro builds for 'esnext', so esbuild would keep the range syntax (`width >= 640px`) that Astro 7's compiler writes into component
-      // styles, and Safari before 16.4 and Chromium before 104 ignore those queries. Each entry is the last version without range syntax:
-      // esbuild writes the queries back as min-width and max-width, and adds -webkit-backdrop-filter where Safari before 18 needs it.
-      cssTarget: ['chrome103', 'edge103', 'safari16.3', 'ios16.3'],
+      // styles, and Chromium before 104 and Safari before 16.4 ignore those queries. Chrome 103 is the last Chromium without range syntax:
+      // esbuild writes the queries back as min-width and max-width, which Safari before 16.4 reads too, and changes nothing else.
+      // Adding 'safari16.3' and 'ios16.3' would also add -webkit-backdrop-filter to the blur rules that lack it, so Safari and iOS before 18
+      // would draw a blur they don't draw today: a design choice, left out here.
+      cssTarget: ['chrome103'],
     },
     // Tailwind 3 through PostCSS: the same two plugins, in the same order, that @astrojs/tailwind added (its last release stops at Astro 5).
     // No base styles are injected (it ran with applyBaseStyles: false) and no postcss config file is read (there is none).
