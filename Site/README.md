@@ -1,6 +1,6 @@
 # AxoloDAO Landing Site
 
-Astro 5 + Preact + Tailwind. Trilingual (ES default, EN, PT). Static output, deployed on Vercel at
+Astro 7 + Preact + Tailwind. Trilingual (ES default, EN, PT). Static output, deployed on Vercel at
 [axolodao.org](https://axolodao.org).
 
 The site is the **render surface for the atlas of the genus *Ambystoma* and the Museo de Ajolotes Xolotlcalli record**: the atlas's data, a snapshot of the data hub taken at build time; the pilot's water and axolotl data, a fixed snapshot of its end committed as JSON; and a handful of source asset folders go in; static pages come out. The only data the browser fetches at runtime are files this same build ships: the atlas's files under `/atlas/datos/`, `/atlas/layers/` and `/atlas/real/`; the full water history, `public/data/water-quality/measurements-all.json`; and each specimen's forensic and follow-up files, `public/data/ajolotes/bajas-forense.json` and `public/data/ajolotes/seguimiento.json` (source: `src/components/atlas/Atlas.tsx:254-256`, `src/components/waterQuality/WaterQualityDashboard.tsx:184`, `src/components/ajolotes/tabs/PostmortemTab.tsx:40` and `src/components/ajolotes/tabs/SeguimientoTab.tsx:16`, measured 2026-11-14). The fonts load from Google Fonts.
@@ -18,7 +18,7 @@ The site is the **render surface for the atlas of the genus *Ambystoma* and the 
  Data hub, strict read ─ build:sitio ─► atlas data              │
  AmbystomaSpecies/ ─ data:species ─► src/content/species/*.yaml │
                              ▼                                  ▼
-             ┌───────── Astro 5 static build · es | en | pt ──────────┐
+             ┌───────── Astro 7 static build · es | en | pt ──────────┐
              │  /  /atlas  /atlas/tablas  /atlas/<species> (32)       │
              │  /especies  /especies/[slug]  /conceptos               │
              │  /xolotlcalli  /xolotlcalli/ajolotes  /xolotlcalli/qr  │

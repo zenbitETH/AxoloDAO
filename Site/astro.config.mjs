@@ -26,6 +26,9 @@ const comprobarPortada = {
 export default defineConfig({
   site: 'https://axolodao.org',
   output: 'static',
+  // Astro 7 strips whitespace between elements with JSX rules by default ('jsx'); true keeps the HTML-aware compression of Astro 5 and 6,
+  // which leaves one space between inline elements, so no text runs together
+  compressHTML: true,
   integrations: [
     preact({ compat: false }),
     sitemap({
@@ -48,7 +51,13 @@ export default defineConfig({
     fallback: { en: 'es', pt: 'es' },
   },
   vite: {
-    build: { assetsInlineLimit: 0 },
+    build: {
+      assetsInlineLimit: 0,
+      // CSS is still minified by esbuild, as under Astro 5. Vite 8's default minifier, Lightning CSS, rewrites the CSS for the newest browsers:
+      // where a backdrop-filter is followed by its -webkit- twin it keeps only the twin (Chrome and Firefox then draw no blur), it turns
+      // min-width queries into range syntax (Safari before 16.4 ignores them) and it drops the -webkit- test from @supports.
+      cssMinify: 'esbuild',
+    },
     // Tailwind 3 through PostCSS: the same two plugins, in the same order, that @astrojs/tailwind added (its last release stops at Astro 5).
     // No base styles are injected (it ran with applyBaseStyles: false) and no postcss config file is read (there is none).
     css: { postcss: { plugins: [tailwindcss(), autoprefixer()] } },
