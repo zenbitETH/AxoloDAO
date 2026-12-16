@@ -1,6 +1,6 @@
 # AxoloDAO Landing Site
 
-Astro 5 + Preact + Tailwind. Trilingual (ES default, EN, PT). Static output, deployed on Vercel at
+Astro 7 + Preact + Tailwind. Trilingual (ES default, EN, PT). Static output, deployed on Vercel at
 [axolodao.org](https://axolodao.org).
 
 The site is the **render surface for the atlas of the genus *Ambystoma* and the Museo de Ajolotes Xolotlcalli record**: the atlas's data, a snapshot of the data hub taken at build time; the pilot's water and axolotl data, a fixed snapshot of its end committed as JSON; and a handful of source asset folders go in; static pages come out. The only data the browser fetches at runtime are files this same build ships: the atlas's files under `/atlas/datos/`, `/atlas/layers/` and `/atlas/real/`; the full water history, `public/data/water-quality/measurements-all.json`; and each specimen's forensic and follow-up files, `public/data/ajolotes/bajas-forense.json` and `public/data/ajolotes/seguimiento.json` (source: `src/components/atlas/Atlas.tsx:254-256`, `src/components/waterQuality/WaterQualityDashboard.tsx:184`, `src/components/ajolotes/tabs/PostmortemTab.tsx:40` and `src/components/ajolotes/tabs/SeguimientoTab.tsx:16`, measured 2026-11-14). The fonts load from Google Fonts.
@@ -18,7 +18,7 @@ The site is the **render surface for the atlas of the genus *Ambystoma* and the 
  Data hub, strict read ─ build:sitio ─► atlas data              │
  AmbystomaSpecies/ ─ data:species ─► src/content/species/*.yaml │
                              ▼                                  ▼
-             ┌───────── Astro 5 static build · es | en | pt ──────────┐
+             ┌───────── Astro 7 static build · es | en | pt ──────────┐
              │  /  /atlas  /atlas/tablas  /atlas/<species> (32)       │
              │  /especies  /especies/[slug]  /conceptos               │
              │  /xolotlcalli  /xolotlcalli/ajolotes  /xolotlcalli/qr  │
@@ -41,9 +41,9 @@ npm run check        # astro check (TypeScript + template diagnostics)
 
 ## Content model
 
-Astro content collections are declared in `src/content/config.ts`: `members`, `partners`, `projects`,
-`species` and `news`. All five are `type: 'data'` (YAML, no MDX bodies), and every user-facing string is
-a `{ es, en, pt }` object validated by Zod.
+Astro content collections are declared in `src/content.config.ts`: `members`, `partners`, `projects`,
+`species` and `news`. Each one loads the YAML files of its folder under `src/content/` (no MDX bodies), and
+every user-facing string is a `{ es, en, pt }` object validated by Zod.
 
 | Collection | Edited by hand? | Current entries |
 |---|---|---|
@@ -177,7 +177,7 @@ Configured in `astro.config.mjs` (source: `astro.config.mjs`, 2026-09-02):
 - `@astrojs/sitemap` emits the `es-MX` / `en-US` / `pt-BR` alternates
 
 UI strings live in `src/i18n/strings.ts`; content strings live inside each YAML entry as `{ es, en, pt }`,
-enforced by the Zod schemas in `src/content/config.ts`. Adding a locale means touching all three places plus
+enforced by the Zod schemas in `src/content.config.ts`. Adding a locale means touching all three places plus
 a page file per route under `src/pages/<locale>/`.
 
 ## Map state ID validation

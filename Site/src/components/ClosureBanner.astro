@@ -12,8 +12,8 @@ if (CLOSURE.active) assertClosureCopyIsPast(locale);
 ---
 
 {CLOSURE.active && (
-  <!-- No role="alert" or aria-live: being in the DOM is enough, and a live region
-       would be announced again on every visit. -->
+  /* No role="alert" or aria-live: being in the DOM is enough, and a live region
+     would be announced again on every visit. */
   <aside class="closure-card mb-6 rounded-2xl px-5 py-4 sm:px-6 print:hidden">
     <p class="flex flex-col gap-1 text-sm sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
       <span>{t(locale, 'closure.banner.text')}</span>

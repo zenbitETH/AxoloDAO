@@ -1,4 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Each collection is the folder of YAML files of the same name under src/content/.
+const yaml = (folder: string) => glob({ base: `./src/content/${folder}`, pattern: '**/*.yaml' });
 
 const localeText = z.object({ es: z.string(), en: z.string(), pt: z.string() });
 const localeTextOptional = z.object({ es: z.string().optional(), en: z.string().optional(), pt: z.string().optional() });
@@ -17,7 +22,7 @@ const teamMember = z.object({
 });
 
 const members = defineCollection({
-  type: 'data',
+  loader: yaml('members'),
   schema: z.object({
     slug: z.string(),
     name: z.string(),
@@ -33,7 +38,7 @@ const members = defineCollection({
 });
 
 const partners = defineCollection({
-  type: 'data',
+  loader: yaml('partners'),
   schema: z.object({
     slug: z.string(),
     name: z.string(),
@@ -53,7 +58,7 @@ const partners = defineCollection({
 });
 
 const projects = defineCollection({
-  type: 'data',
+  loader: yaml('projects'),
   schema: z.object({
     slug: z.string(),
     name: z.string(),
@@ -84,7 +89,7 @@ const STATE_CODES = [
 ] as const;
 
 const species = defineCollection({
-  type: 'data',
+  loader: yaml('species'),
   schema: z.object({
     slug: z.string(),
     scientificName: z.string(),
@@ -112,7 +117,7 @@ const species = defineCollection({
 });
 
 const news = defineCollection({
-  type: 'data',
+  loader: yaml('news'),
   schema: z.object({
     slug: z.string(),
     author: z.enum(['zenbit', 'xolotlcalli']),
