@@ -1,7 +1,7 @@
 // The Equipo fingerprint page (/xolotlcalli/datos/huella-equipo/): the files Xovi /datos reads for its Equipo line (the museum's log as the
 // site published it until 7-nov-2026, and the team's answers in its chat), served one by one from public/ with their listing. Same intro
 // rules as the Xolotlcalli page (lib/huellaXolotlcalli.mjs): where the fingerprint is registered and by whom, what is onchain and what is
-// not, the verification sentence verbatim, and a licence on every file. Its four lines are maggia's (17-nov-2026, QA1), verbatim; the
+// not, the verification sentence verbatim, and a licence on every file. Its four lines are the legal review's (17-nov-2026, QA1), verbatim; the
 // first fingerprint's LIMITES sentence is never shown here. Plain HTML, no script.
 // The attestation (src/data/atestacion-xolotlcalli-equipo.json) exists only once it is signed; without it the page claims nothing is registered.
 import { NOMBRE_SITIO } from './huella.mjs';
@@ -13,7 +13,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export const BASE = '/xolotlcalli/datos/huella-equipo/';
 export const TITULO = 'Huella de la bitácora del equipo del museo';
 export const H1 = 'Huella de la bitácora del equipo del Museo de Ajolotes Xolotlcalli (2025–2026)';
-// maggia, 17-nov-2026 (QA1): what it covers, what it leaves out, how events are placed, and what it is
+// the legal review, 17-nov-2026 (QA1): what it covers, what it leaves out, how events are placed, and what it is
 export const CUBRE = 'Esta huella cubre la bitácora del museo tal como axolodao.org la publicó hasta el 7-nov-2026, sin enlaces a documentos, y las respuestas del equipo en su chat. Es texto libre del equipo: trae observaciones de salud, tratamientos, alimentación y bajas de ejemplares.';
 export const FUERA = 'Quedan fuera de esta huella el peso y las medidas de los ejemplares, los nombres de las personas del equipo y los enlaces a reportes.';
 export const REPARTO = 'Un evento que no nombra a un ajolote se muestra con los ajolotes que vivían en esa pecera esa semana. Es una asignación por pecera, no una observación de ese ejemplar.';

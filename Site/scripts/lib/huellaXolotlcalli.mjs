@@ -10,7 +10,7 @@ import { firmaVigente } from '../../src/lib/firmasRetiradas.mjs';
 const re40 = (x) => /^0x[0-9a-fA-F]{40}$/.test(x ?? '');
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const BASE = '/xolotlcalli/datos/huella/';
-// maggia, 17-nov-2026 (M2): the October hub was not kept, so the anchors no longer admit a proof per record; shown wherever the page names them
+// the legal review, 17-nov-2026 (M2): the October hub was not kept, so the anchors no longer admit a proof per record; shown wherever the page names them
 export const SIN_PRUEBA_ANCLAS = 'Las anclas semanales de octubre ya no permiten comprobar sus registros diarios uno por uno: el hub que guardaba los datos para armar esas pruebas no se conservó. Cada ancla, por sí misma, sigue mostrando en qué bloque se registraron su raíz y sus conteos de registros públicos.';
 export const FRASE = 'La verificación comprueba que los archivos no cambiaron desde que se registró su huella; no certifica que sus fuentes sean exactas.';
 // what this fingerprint leaves out (the IP review's wording); dropping the line is setting this to false
